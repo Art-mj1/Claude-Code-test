@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>어드민 UI 정리-메인</title>
+	<link rel="stylesheet" href="css/common.css">
+	<link rel="stylesheet" href="css/spacing.css">
+	<!-- 달력 플러그인 -->
+	<link rel="stylesheet" href="./assets/datepicker/css/datepicker.css">
+	<!-- //달력 플러그인 -->
+</head>
+
+<body>
+	<div id="wrapper">
+		<!-- Start: header -->
+		<div class="header" id="head">
+			<div class="contents-area justify-between">
+				<!-- Start: 로고 영역 -->
+				<div class="logo-area">
+					<a href="#" class="logo-img blue">
+					</a>
+					<a href="#" class="logo-text">
+						<span class="blue">COMPLY</span>SIGHT<span class="blue h2">Manager</span>
+					</a>
+				</div>
+				<!-- // End: 로고 영역 -->
+
+				<!-- Start: gnb -->
+				<ul class="gnb">
+					<li class="gnb-text">고객행복센터</li>
+					<div class="line"></div>
+					<li class="gnb-text">업무담당자 : <span>홍길동</span></li>
+					<li class="login-timeset">
+						<div class="timeset">
+							<div class="timeico icon-xsmall"></div>
+							<span class="text-gray-700">99:99</span>
+						</div>
+						<span class="state2">로그인연장</span>
+					</li>
+					<li>
+						<button class="btn menubtn icon-2xlarge"></button>
+					</li>
+					<li>
+						<button class="btn logoutbtn icon-2xlarge"></button>
+					</li>
+				</ul>
+				<!-- // End: gnb -->
+			</div>
+
+		</div>
+		<!-- End: header -->
+		<div class="container">
+			<div class="contents-area">
+				<!-- Start: sidebar -->
+				<aside class="sidebar">
+					<div class="contents-area">
+						<!-- Start: 아이콘 메뉴 영역 -->
+						<div class="icon-sidebar">
+							<svg class="sidebar-top-shape" width="16" height="16" viewBox="0 0 16 16" fill="none"
+								xmlns="http://www.w3.org/2000/svg">
+								<path d="M0 0V16H16C7.2 16 0 8.8 0 0Z" fill="#005CB9" />
+							</svg>
+							<ul class="sidebar-icomenus">
+								<li>
+									<button type="button" class="sidebar-icomenu sidemenu1" data-menu="menu-1"
+										aria-label="메뉴 그룹 1"></button>
+								</li>
+								<li>
+									<button type="button" class="sidebar-icomenu sidemenu2" data-menu="menu-2"
+										aria-label="메뉴 그룹 2"></button>
+								</li>
+								<li>
+									<button type="button" class="sidebar-icomenu sidemenu1" data-menu="menu-3"
+										aria-label="메뉴 그룹 3"></button>
+								</li>
+								<li>
+									<button type="button" class="sidebar-icomenu sidemenu1" data-menu="menu-4"
+										aria-label="메뉴 그룹 4"></button>
+								</li>
+							</ul>
+						</div>
+						<!-- // End: 아이콘 메뉴 영역 -->
+
+						<!-- Start: 텍스트 메뉴 영역-->
+						<div class="text-sidebar">
+							<div class="menu-groups">
+								<ul class="menu-group" data-menu="menu-1">
+									<li class="menu-item">
+										<button type="button" class="menu-link" aria-expanded="false">
+											<span class="menu-text">
+												1Depth 메뉴
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />
+														2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<button type="button" class="menu-link direct"
+															aria-expanded="false">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</button>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+														</a>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link" aria-expanded="false">
+											<span class="menu-text">
+												1Depth 메뉴
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />
+														2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<button type="button" class="menu-link direct"
+															aria-expanded="false">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</button>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+														</a>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+								</ul>
+								<ul class="menu-group" data-menu="menu-2">
+									<li class="menu-item">
+										<button type="button" class="menu-link" aria-expanded="false">
+											<span class="menu-text">
+												1Depth 메뉴-1
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />
+														2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<button type="button" class="menu-link direct"
+															aria-expanded="false">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</button>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+														</a>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link" aria-expanded="false">
+											<span class="menu-text">
+												1Depth 메뉴-1
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />
+														2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<button type="button" class="menu-link direct"
+															aria-expanded="false">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</button>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+														</a>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+								</ul>
+								<ul class="menu-group" data-menu="menu-3">
+									<li class="menu-item">
+										<button type="button" class="menu-link" aria-expanded="false">
+											<span class="menu-text">
+												1Depth 메뉴-2
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />
+														2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<button type="button" class="menu-link direct"
+															aria-expanded="false">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</button>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+														</a>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link" aria-expanded="false">
+											<span class="menu-text">
+												1Depth 메뉴-2
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />
+														2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<button type="button" class="menu-link direct"
+															aria-expanded="false">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</button>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text">
+																<img src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth
+															</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">
+														<img src="./assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />2depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+														</a>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text"> <img
+																	src="./assets/icons/tree_coner.svg" alt=""
+																	class="menu-insert" />3depth</span>
+															<span class="sidebar-toggle" aria-hidden="true"></span>
+														</a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+								</ul>
+								<ul class="menu-group" data-menu="menu-4">
+									<li class="menu-item">
+										<button type="button" class="menu-link" aria-expanded="false">
+											<span class="menu-text">1Depth 메뉴-3</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">2depth</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<a class="menu-link sub" aria-expanded="false">
+															<span class="menu-text">3depth</span>
+														</a>
+													</li>
+													<li class="menu-item ">
+														<a href="#" class="menu-link sub">
+															<span class="menu-text">3depth</span>
+														</a>
+													</li>
+												</ul>
+											</li>
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">2depth</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<a class="menu-link sub" aria-expanded="false">
+															<span class="menu-text">3depth</span>
+														</a>
+													</li>
+													<li class="menu-item ">
+														<a href="#" class="menu-link sub">
+															<span class="menu-text">3depth</span>
+														</a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link" aria-expanded="false">
+											<span class="menu-text">1Depth 메뉴-3</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">2depth</span>
+												</button>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<!-- // End: 텍스트 메뉴 영역-->
+					</div>
+				</aside>
+				<!-- //End: sidebar -->
+				<section class="maincontents">
+					<div class="contents-area">
+						<!-- Start: 페이지 제목&breadcrumb -->
+						<div class="title-layout">
+							<h1 class="page-title">Title <button type="button" class="btn transparent bookmark-icon">
+							</h1>
+							<ul class="breadcrumbs">
+								<li class="breadcrumb">
+									<a href="" aria-label="홈"><img src="./assets/icons/ico_home.svg" alt=""
+											class="icon-xsmall img"></a>
+								</li>
+								<li class="breadcrumb">
+									<a href="">Dep1</a>
+								</li>
+								<li class="breadcrumb">
+									<a href="">Dep2</a>
+								</li>
+								<li class="breadcrumb">
+									<a href="">Dep3</a>
+								</li>
+								<li class="breadcrumb">
+									<a href="">Dep4</a>
+								</li>
+							</ul>
+						</div>
+						<!-- //End: 페이지 제목&breadcrumb -->
+						<div class="sec-title">
+							<div class="flex align-end gx-2">
+								<p class="h2 text-gray-900">제목 <span class="text-error">*</span></p>
+								<p class="caption text-gray-600">999건</p>
+								<p class="info-desc caption text-gray-700">정보입니다 정보입니다</p>
+							</div>
+							<div class="buttons align-end gx-1">
+								<button class="btn hfix-medium br-1 body1 btn-px-medium white"
+									disabled="">Disabled</button>
+								<button class="btn hfix-medium br-1 body1 btn-px-medium white"
+									disabled="">Disabled</button>
+								<button
+									class="btn hfix-medium br-1 body1 btn-px-medium secondarybg-500">Default</button>
+								<button
+									class="btn hfix-medium br-1 body1 btn-px-medium secondarybg-500">Default</button>
+							</div>
+						</div>
+						<!-- Start: 검색조회 -->
+						<div class="searchform">
+							<div class="searchgroup">
+								<ul class="ifg-area w-full">
+									<li class="flex flex-column gy-2">
+										<p class="label">타이틀
+											<span class="text-error">*</span>
+										</p>
+										<div class="dropbox dropbox-xlarge" data-component="dropbox"
+											data-initialized="true">
+											<p class="selected-text">전체</p>
+											<ul class="dropbox-option">
+												<li>
+													<p class="option-text">선택1</p>
+												</li>
+												<li>
+													<p class="option-text">선택2</p>
+												</li>
+												<li>
+													<p class="option-text">선택3</p>
+												</li>
+												<li>
+													<p class="option-text">선택4</p>
+												</li>
+												<li>
+													<p class="option-text">선택5</p>
+												</li>
+											</ul>
+										</div>
+									</li>
+									<li class="flex flex-column gy-2">
+										<p class="label">타이틀
+											<span class="text-error">*</span>
+										</p>
+										<div class="searchbox searchbox-xlarge">
+											<input type="text" placeholder="가나다">
+											<button class="searchicobtn"></button>
+										</div>
+									</li>
+									<li class="flex flex-column gy-2 col">
+										<p class="label">타이틀
+											<span class="text-error">*</span>
+										</p>
+										<div class="flex gx-3">
+											<input type="text" placeholder="입력하세요 ">
+											<div class="buttons align-end">
+												<button type="button"
+													class="btn hfix-medium small secondarybg-500 ">버튼</button>
+											</div>
+										</div>
+									</li>
+								</ul>
+								<ul class="ifg-area w-full gx-5">
+									<li class="ifg-unit">
+										<label class="h-full">
+											<input class="rdo-input" type="radio" name="rdo">
+											<span class="rdo-txt">Unchk</span>
+										</label>
+									</li>
+									<li class="ifg-unit">
+										<label class="h-full">
+											<input class="rdo-input" type="radio" name="rdo">
+											<span class="rdo-txt">chk</span>
+										</label>
+									</li>
+									<li class="ifg-unit">
+										<label class="h-full">
+											<input class="rdo-input" type="radio" name="rdo">
+											<span class="rdo-txt">chk</span>
+										</label>
+									</li>
+									<li class="ifg-unit">
+										<label class="h-full">
+											<input class="rdo-input" type="radio" name="rdo" checked="">
+											<span class="rdo-txt">chk</span>
+										</label>
+									</li>
+									<div class="buttons align-end">
+										<button type="button" class="btn hfix-medium small secondarybg-500">버튼</button>
+									</div>
+								</ul>
+								<ul class="ifg-area w-full">
+									<div class="flex flex-column gy-2">
+										<p class="label">타이틀
+										<div class="rangepicker picker-mix">
+											<div class="datepicker-form">
+												<input type="text" class="range-start" value="2025-99-99">
+												<button type="button" class="calicobtn">캘린더</button>
+											</div>
+											<span>~</span>
+											<div class="datepicker-form">
+												<input type="text" class="range-end" value="2025-99-99">
+												<button type="button" class=" calicobtn">캘린더</button>
+											</div>
+										</div>
+									</div>
+									<div class="flex flex-column gy-2">
+										<p class="label">타이틀
+										<div class="flex gx-3">
+											<div class="rangepicker rangeTimepicker picker-mix">
+												<div class="datepicker-form time">
+													<input type="text" class="range-start" value="01:00"
+														data-time-ui="spinner">
+													<button type="button" class=" timeicobtn">시간</button>
+												</div>
+												<span>~</span>
+												<div class="datepicker-form time">
+													<input type="text" class="range-end" value="02:00"
+														data-time-ui="spinner">
+													<button type="button" class="timeicobtn">시간</button>
+												</div>
+											</div>
+											<div class="buttons align-end">
+												<button type="button"
+													class="btn hfix-medium small secondarybg-500">버튼</button>
+											</div>
+										</div>
+									</div>
+
+								</ul>
+
+							</div>
+
+							<div class="buttons gx-2">
+								<button type="button" class="btn  searchbtn">검색</button>
+								<button type="button" class="btn refreshicobtn outline-info br-1"></button>
+							</div>
+						</div>
+						<!--//End: 검색조회 -->
+
+
+						<!-- Start: 검색결과 -->
+
+						<!-- Start: 검색결과 위: 제목 & 버튼 -->
+						<div class="sec-title no-bottomline">
+							<div class="flex align-end gx-2">
+								<p class="h2 text-gray-900">제목 </p>
+								<p class="caption text-gray-600">999건</p>
+								<p class="info-desc caption text-gray-700">행 더블클릭으로 수정</p>
+							</div>
+							<div class="buttons align-end gx-1">
+								<button type="button"
+									class="btn hfix-medium body1 br-1 btn-px-medium secondarybg-500 rightpanel">버튼</button>
+								<button type="button"
+									class="btn hfix-medium body1 br-1 btn-px-medium secondarybg-500">버튼</button>
+								<button type="button"
+									class="btn hfix-medium body1 br-1 btn-px-medium secondarybg-500">버튼</button>
+								<button type="button"
+									class="btn hfix-medium body1 br-1 btn-px-medium secondarybg-500">버튼</button>
+							</div>
+						</div>
+						<!-- //End: 검색결과 위: 제목 & 버튼 -->
+
+						<!-- Start: 검색결과 중간: 테이블 -->
+						<table class="table mb-2">
+							<colgroup>
+								<col width="5%">
+								<col width="5%">
+								<col width="5%">
+								<col width="5%">
+								<col width="5%">
+								<col width="*">
+								<col width="5%">
+								<col width="5%">
+								<col width="8%">
+								<col width="6%">
+								<col width="5%">
+								<col width="8%">
+								<col width="5%">
+							</colgroup>
+							<thead>
+								<tr>
+									<th class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</th>
+									<th class="p-small">듣기</th>
+									<th class="p-small">No</th>
+									<th class="p-small">화면</th>
+									<th class="p-small">메모</th>
+									<th class="p-small">녹취일자</th>
+									<th class="p-small">CallTime</th>
+									<th class="p-small">상담원명</th>
+									<th class="p-small">전화번호</th>
+									<th class="p-small">지점번호</th>
+									<th class="p-small">고객명</th>
+									<th class="p-small">고객번호</th>
+									<th class="p-small">업무구분</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										1
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large bg-state8">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg-10">
+											<img src="./assets/icons/edit_square.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2025-99-99 00:00
+									</td>
+									<td class="p-small">
+										246
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										2356
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										246
+									</td>
+								</tr>
+								<tr>
+									<td class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large bg-state8">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg-10">
+											<img src="./assets/icons/edit_square.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2025-99-99 00:00
+									</td>
+									<td class="p-small">
+										246
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										2356
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										246
+									</td>
+								</tr>
+								<tr>
+									<td class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										3
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large bg-state8">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg-10">
+											<img src="./assets/icons/edit_square.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2025-99-99 00:00
+									</td>
+									<td class="p-small">
+										246
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										2356
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										246
+									</td>
+								</tr>
+								<tr>
+									<td class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										4
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large bg-state8">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg-10">
+											<img src="./assets/icons/edit_square.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2025-99-99 00:00
+									</td>
+									<td class="p-small">
+										246
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										2356
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										246
+									</td>
+								</tr>
+								<tr>
+									<td class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										5
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large bg-state8">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg-10">
+											<img src="./assets/icons/edit_square.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2025-99-99 00:00
+									</td>
+									<td class="p-small">
+										246
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										2356
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										246
+									</td>
+								</tr>
+								<tr>
+									<td class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										6
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large bg-state8">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg-10">
+											<img src="./assets/icons/edit_square.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2025-99-99 00:00
+									</td>
+									<td class="p-small">
+										246
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										2356
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										246
+									</td>
+								</tr>
+								<tr>
+									<td class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										7
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large bg-state8">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg-10">
+											<img src="./assets/icons/edit_square.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2025-99-99 00:00
+									</td>
+									<td class="p-small">
+										246
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										2356
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										246
+									</td>
+								</tr>
+								<tr>
+									<td class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										8
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large bg-state8">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg-10">
+											<img src="./assets/icons/edit_square.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2025-99-99 00:00
+									</td>
+									<td class="p-small">
+										246
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										2356
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										246
+									</td>
+								</tr>
+								<tr>
+									<td class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										9
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large bg-state8">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg-10">
+											<img src="./assets/icons/edit_square.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2025-99-99 00:00
+									</td>
+									<td class="p-small">
+										246
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										2356
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										246
+									</td>
+								</tr>
+								<tr>
+									<td class="p-small">
+										<div class="center-item">
+											<label>
+												<input class="chk-input" type="checkbox">
+												<span class="chk-txt box"></span>
+											</label>
+										</div>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										10
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large bg-state8">
+											<img src="./assets/icons/volume_up.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										<button class="btn icon-large greenbg-10">
+											<img src="./assets/icons/edit_square.svg" alt="" class="ico">
+										</button>
+									</td>
+									<td class="p-small">
+										2025-99-99 00:00
+									</td>
+									<td class="p-small">
+										246
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										2356
+									</td>
+									<td class="p-small">
+										아이유
+									</td>
+									<td class="p-small">
+										23456789
+									</td>
+									<td class="p-small">
+										246
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<!-- //End: 검색결과 중간: 테이블 -->
+
+						<!-- Start: 검색결과 아래: 제목 & 버튼 -->
+						<div class="pagination-area">
+							<div class="dropbox" data-component="dropbox" data-initialized="true">
+								<p class="selected-text active">1000개씩</p>
+								<ul class="dropbox-option">
+									<li>
+										<p class="option-text">5개씩</p>
+									</li>
+									<li>
+										<p class="option-text">10개씩</p>
+									</li>
+									<li>
+										<p class="option-text">50개씩</p>
+									</li>
+									<li>
+										<p class="option-text">100개씩</p>
+									</li>
+									<li>
+										<p class="option-text">1000개씩</p>
+									</li>
+								</ul>
+							</div>
+							<ul class="pagination" data-initialized="true">
+								<li class="pagearrows">
+									<button type="button" class="btn transparent pagearrow" aria-label="첫 페이지">
+										<div class="firstpageico"></div>
+									</button>
+									<button type="button" class="btn transparent  pagearrow" aria-label="이전 페이지">
+										<div class="previco"></div>
+									</button>
+								</li>
+								<li class="pagenums">
+									<button type="button" class="btn pagenum">1</button>
+									<button type="button" class="btn pagenum active">2</button>
+									<button type="button" class="btn pagenum">3</button>
+									<button type="button" class="btn pagenum">4</button>
+									<button type="button" class="btn pagenum">5</button>
+									<button type="button" class="btn pagenum">6</button>
+									<button type="button" class="btn pagenum">7</button>
+									<button type="button" class="btn pagenum">8</button>
+								</li>
+								<li class="pagearrows">
+									<button type="button" class="btn transparent pagearrow" aria-label="다음 페이지">
+										<div class="nextico"></div>
+									</button>
+									<button type="button" class="btn transparent pagearrow" aria-label="마지막 페이지">
+										<div class="lastpageico"></div>
+									</button>
+								</li>
+
+							</ul>
+
+						</div>
+						<!-- //End: 검색결과 아래: 제목 & 버튼 -->
+
+						<!--//End: 검색결과 -->
+
+					</div>
+				</section>
+			</div>
+		</div>
+		<!-- 레이어팝업 -->
+		<div class="layerPop right">
+			<div class="popBg"></div>
+			<div class="layerPop-contents rightside">
+				<div class="title">
+					<h1>Popup 2st</h1>
+				</div>
+				<div class="tab-wrap">
+					<div class="tabs" role="tablist" aria-label="right sideba- tabs">
+						<button type="button" class="tab-btn is-active" role="tab" aria-selected="true"
+							data-tab-target="#tab-on">Tap_on</button>
+						<button type="button" class="tab-btn" role="tab" aria-selected="false"
+							data-tab-target="#tab-off">Tap_off</button>
+					</div>
+
+					<div class="tab-panels">
+						<div id="tab-on" class="tab-panel is-active" role="tabpanel">
+							<div class="panel-contentswrap">
+								<div class="panel-contents">
+									<div class="panel-title">
+										<h2>제목 <span class="text-error">*</span></h2>
+									</div>
+									<ul class="ifg-area type1">
+										<ul class="dropbox-multigroup">
+											<li class="ifg-unit type1 col">
+												<p class="label">타이틀</p>
+												<div class="dropbox w-full has-value" data-component="dropbox"
+													data-initialized="true">
+													<p class="selected-text">가나다</p>
+													<ul class="dropbox-option">
+														<li class="selected">
+															<p class="option-text">가나다</p>
+														</li>
+														<li>
+															<p class="option-text">선택2 </p>
+														</li>
+														<li>
+															<p class="option-text">선택3</p>
+														</li>
+														<li>
+															<p class="option-text">선택4</p>
+														</li>
+														<li>
+															<p class="option-text">선택5</p>
+														</li>
+													</ul>
+												</div>
+											</li>
+											<li class="ifg-unit type1 col">
+												<p class="label">타이틀</p>
+												<div class="searchbox">
+													<input type="text" placeholder="가나다">
+													<button class="searchicobtn"></button>
+												</div>
+											</li>
+										</ul>
+										<li class="ifg-unit type1 col">
+											<p class="label">타이틀</p>
+											<input type="text" placeholder="가나다 " class="" value="가나다">
+										</li>
+										<ul class="dropbox-multigroup">
+											<li class="ifg-unit type1 col">
+												<p class="label">타이틀</p>
+												<div class="searchbox">
+													<input type="text" placeholder="가나다">
+													<button class="searchicobtn"></button>
+												</div>
+											</li>
+											<li class="ifg-unit type1 col">
+												<p class="label">타이틀</p>
+												<div class="input-btn flex gx-2">
+													<input type="text" placeholder="입력하세요">
+													<button type="button" class="btn confirmbtn">버튼</button>
+												</div>
+											</li>
+										</ul>
+									</ul>
+									<ul class="ifg-area type1">
+										<div class="panel-title">
+											<h2>제목</h2>
+										</div>
+										<li class="ifg-unit type1 col">
+											<p class="label">타이틀</p>
+											<input type="text" placeholder="가나다 " class="" value="가나다">
+										</li>
+										<li class="ifg-unit type1 col">
+											<p class="label">타이틀</p>
+											<div class="dropbox w-full has-value" data-component="dropbox"
+												data-initialized="true" data-dropbox-initialized="true">
+												<p class="selected-text">가나다</p>
+												<ul class="dropbox-option">
+													<li class="">
+														<p class="option-text">가나다</p>
+													</li>
+													<li>
+														<p class="option-text">선택2 </p>
+													</li>
+													<li>
+														<p class="option-text">선택3</p>
+													</li>
+													<li class="selected">
+														<p class="option-text">선택4</p>
+													</li>
+													<li>
+														<p class="option-text">선택5</p>
+													</li>
+												</ul>
+											</div>
+										</li>
+									</ul>
+									<div class="text-message w-full gy-1">
+										<textarea class="textcol" placeholder="입력하세요" maxlength="999"></textarea>
+										<p class="caption gray txt-right count">(0 / 999)</p>
+									</div>
+								</div>
+								<div class="buttons">
+									<button type="button" class="btn bluebg popBtn">버튼</button>
+								</div>
+							</div>
+						</div>
+						<div id="tab-off" class="tab-panel" role="tabpanel">
+							<p>Tap_off content</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- //레이어팝업 -->
+		<div class="footer"></div>
+	</div>
+
+
+	<script src="./assets/jquery/jquery-3.1.1.min.js"></script>
+	<!-- 달력 플러그인 용도 -->
+	<script src="./assets/datepicker/js/datepicker.js"></script>
+	<script src="./assets/datepicker/js/datepicker.ko.js"></script>
+	<!-- //달력 플러그인 용도 -->
+	<script src="./js/common.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout 03 – 대시보드</title>
+  <style>
+    :root {
+      --color-primary-100:#339cd51a;--color-primary-300:#e6f3fa;--color-primary-500:#339cd5;
+      --color-secondary-20:#457ce105;--color-secondary-100:#457ce11a;--color-secondary-500:#457ce1;
+      --color-neutral-c50:#f9fafc;--color-neutral-c200:#edf0f6;--color-neutral-c300:#e0e4ed;
+      --color-neutral-50:#f7f7f7;--color-neutral-300:#eeeeee;--color-neutral-400:#d7d7d7;
+      --color-neutral-500:#bbbbbb;--color-neutral-600:#929292;--color-neutral-700:#666666;
+      --color-neutral-800:#333333;--color-neutral-900:#111111;
+      --color-white:#fff;--color-black:#000;--color-red:#e24949;
+      --color-blue:#005cb9;--color-green:#19973c;
+      --background-disabled:var(--color-neutral-50);
+      --font-xsmall:12px;--font-small:14px;--font-primary:16px;--font-medium:18px;--font-large:24px;
+    }
+    *{margin:0;padding:0;border:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;}
+    html{font-size:16px;}body{line-height:1.5;background:var(--color-neutral-c50);}
+    p{color:var(--color-neutral-900);}a{text-decoration:none;}ul,li{list-style:none;}
+    label{display:inline-flex;align-items:center;column-gap:8px;cursor:pointer;}
+
+    h1,.h1{font-size:var(--font-large);font-weight:600;line-height:32px;}
+    h2,.h2{font-size:var(--font-medium);font-weight:600;line-height:26px;}
+    h3,.h3{font-size:var(--font-primary);font-weight:500;}
+    .body1{font-size:var(--font-primary);font-weight:400;line-height:24px;}
+    .body2{font-size:var(--font-small);font-weight:400;line-height:22px;}
+    .caption{font-size:var(--font-xsmall);font-weight:400;line-height:18px;}
+
+    .flex{display:flex!important;}.flex-column{flex-direction:column!important;}.flex-wrap{flex-wrap:wrap;}
+    .align-center{align-items:center!important;}.align-end{align-items:flex-end!important;}
+    .justify-between{justify-content:space-between!important;}.justify-center{justify-content:center!important;}
+    .col{flex:1 0 0;}.w-full{width:100%!important;}
+
+    .text-gray-500{color:var(--color-neutral-500);}.text-gray-600{color:var(--color-neutral-600);}
+    .text-gray-700{color:var(--color-neutral-700);}.text-gray-800{color:var(--color-neutral-800);}
+    .text-gray-900{color:var(--color-neutral-900);}.text-error{color:var(--color-red);}
+    .white{color:var(--color-white)!important;}.blue{color:var(--color-blue)!important;}
+    .text-primary-500{color:var(--color-primary-500);}
+    .secondarybg-500{background-color:var(--color-secondary-500);}
+    .secondarybg-100{background-color:var(--color-secondary-100);}
+    .primarybg-500{background-color:var(--color-primary-500);}
+    .primarybg-100{background-color:var(--color-primary-100);}
+    .transparent{background-color:transparent;}
+    .state1{color:#339cd5;}.state3{color:#31bb48;}.state4{color:#f36d00;}.state5{color:#ff4e4e;}
+    .bg-state1{background-color:#339cd5;}.bg-state3{background-color:#31bb48;}
+    .bg-state4{background-color:#f36d00;}.bg-state5{background-color:#ff4e4e;}
+
+    .mt-1{margin-top:4px;}.mt-2{margin-top:8px;}.mt-3{margin-top:16px;}.mt-4{margin-top:24px;}
+    .mb-2{margin-bottom:8px;}.mb-3{margin-bottom:16px;}
+    .p-3{padding:16px;}.p-4{padding:24px;}
+    .gx-1{column-gap:4px;}.gx-2{column-gap:6px;}.gx-3{column-gap:8px;}.gx-4{column-gap:12px;}.gx-5{column-gap:16px;}
+    .gy-2{row-gap:6px;}.gy-3{row-gap:8px;}.gy-4{row-gap:12px;}.gy-5{row-gap:16px;}
+    .g-5{gap:16px;}.g-6{gap:24px;}
+    .br-1{border-radius:4px;}.br-2{border-radius:8px;}.br-4{border-radius:12px;}.br-5{border-radius:16px;}.br-p100{border-radius:100%;}
+
+    .btn{cursor:pointer;padding:10px 20px;white-space:nowrap;flex:1;max-width:100%;transition:.3s;position:relative;}
+    .btn::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0);transition:.2s;border-radius:4px;}
+    .btn:hover::after{background:rgba(0,0,0,.08);}
+    .btn-px-small{padding:0 10px;}.btn-px-medium{padding:0 20px;}
+    .btn.small{font-size:var(--font-small);border-radius:4px;}
+    .btn:disabled{background-color:var(--color-neutral-500);color:var(--color-white);cursor:default;}
+    .btn.whitebg{color:var(--color-neutral-900);background-color:var(--color-white);border:1px solid var(--color-neutral-900);}
+    .btn.secondarybg-500{color:var(--color-white);}
+    .btn.bluebg{background-color:var(--color-blue);color:var(--color-white);}
+    .btn.transparent{background-color:transparent;}
+    .popBtn{border-radius:8px;font-size:var(--font-medium);font-weight:500;padding:10px 24px;width:100%;cursor:pointer;}
+    .hfix-medium{height:36px;}
+    .buttons{display:flex;position:relative;}
+
+    input{padding:6px 12px;border:1px solid var(--color-neutral-300);border-radius:4px;background-color:var(--color-white);color:var(--color-black);font-size:16px;flex:1 1 0;min-width:0;min-height:36px;width:100%;transition:border-color .3s;}
+    input::placeholder{color:var(--color-neutral-600);}
+    input:focus{border-color:var(--color-secondary-500);}
+
+    .label{font-size:var(--font-small);font-weight:400;color:var(--color-neutral-700);min-width:80px;padding-top:5px;}
+
+    .dropbox{cursor:pointer;position:relative;flex:1 1 0;padding:6px 8px 6px 12px;border:1px solid var(--color-neutral-300);border-radius:4px;background-color:var(--color-white);min-width:120px;max-width:160px;height:36px;user-select:none;}
+    .dropbox::after{position:absolute;content:"";top:50%;right:12px;transform:translateY(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--color-neutral-600);transition:transform .3s;}
+    .dropbox.active::after{transform:translateY(-50%) rotate(180deg);}
+    .selected-text{color:var(--color-neutral-500);font-size:var(--font-small);font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:20px;}
+    .dropbox.has-value .selected-text{color:var(--color-black);font-weight:400;}
+    .dropbox-option{background-color:var(--color-white);border:1px solid var(--color-neutral-900);border-radius:4px;position:absolute;top:110%;left:0;width:100%;z-index:20;display:none;}
+    .dropbox-option.active{display:block;}
+    .dropbox-option li{padding:6px 8px;cursor:pointer;}
+    .dropbox-option li:hover{background-color:var(--color-secondary-100);}
+    .option-text{font-size:var(--font-small);color:var(--color-neutral-900);}
+
+    .card{width:100%;display:flex;flex-direction:column;background-color:var(--color-white);box-shadow:0 4px 16px 0 rgba(0,0,0,.1);}
+
+    .table{table-layout:auto;border-bottom:1px solid var(--color-neutral-300);}
+    thead{border-top:1px solid var(--color-neutral-900);}
+    tbody{border-top:1px solid var(--color-neutral-400);}
+    th{font-size:var(--font-small);color:var(--color-neutral-600);font-weight:400;padding:9px 12px;text-align:center;vertical-align:middle;}
+    td{border-bottom:1px solid var(--color-neutral-300);padding:9px 12px;vertical-align:middle;text-align:center;color:var(--color-neutral-800);font-size:var(--font-small);}
+    tbody tr:hover{background-color:var(--color-secondary-100);cursor:pointer;}
+
+    .sec-title{width:100%;min-height:60px;display:inline-flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--color-neutral-900);padding-bottom:8px;padding-top:32px;margin-bottom:8px;}
+
+    .title-layout{display:flex;align-items:center;justify-content:space-between;column-gap:10px;width:100%;}
+    .page-title{display:flex;align-items:center;column-gap:4px;}
+    .breadcrumbs{display:flex;}.breadcrumb{position:relative;display:flex;align-items:center;}
+    .breadcrumb::after{content:"›";margin:0 4px;color:var(--color-neutral-400);}
+    .breadcrumb:last-child::after{content:none;}
+    .breadcrumb a{color:var(--color-neutral-600);font-size:var(--font-xsmall);}
+
+    .header{background-color:var(--color-neutral-c50);display:block;width:100%;height:67px;border-bottom:1px solid var(--color-neutral-c300);}
+    .contents-area{display:flex;align-items:center;width:100%;height:100%;padding:17px 40px 17px 20px;}
+    .logo-area{display:flex;align-items:center;}
+    .logo-text{font-size:21px;font-weight:600;color:var(--color-neutral-900);padding-left:10px;}
+    .gnb{display:flex;align-items:center;gap:16px;}
+    .gnb-text{font-size:var(--font-small);color:var(--color-neutral-800);}
+    .line{width:1px;height:12px;border-left:1px solid var(--color-neutral-400);}
+    .login-timeset{background-color:var(--color-neutral-c200);padding:10px;display:flex;align-items:center;gap:6px;height:24px;border-radius:100px;font-size:12px;}
+    .state2{color:#0c8ce9;}.menubtn,.logoutbtn{background:transparent;cursor:pointer;font-size:18px;padding:4px;}
+
+    .sidebar{width:fit-content;height:100vh;}
+    .sidebar .contents-area{display:flex;padding:0;align-items:flex-start;width:fit-content;height:100%;}
+    .icon-sidebar{height:100%;background-color:var(--color-neutral-c50);padding-right:40px;margin-top:-16px;}
+    .sidebar-top-shape{display:block;}
+    .sidebar-icomenus{display:flex;flex-direction:column;align-items:center;row-gap:8px;padding:30px 0;border-radius:0 24px 0 0;width:56px;height:100%;background-color:var(--color-blue);}
+    .sidebar-icomenu{display:block;width:36px;height:36px;cursor:pointer;border-radius:6px;background-color:transparent;}
+    .sidebar-icomenu.on,.sidebar-icomenu:hover{background-color:rgba(17,17,17,.3);}
+    .text-sidebar{background-color:var(--color-neutral-c50);height:100%;width:224px;opacity:1;}
+    .menu-groups{height:100%;overflow-y:auto;padding:30px 0 41px;}
+    .menu-group{display:none;}.menu-group.on{display:block;padding:0 10px;}
+    .menu-item{margin-bottom:10px;}
+    .menu-link{width:100%;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;background-color:transparent;cursor:pointer;text-align:left;border:none;}
+    .menu-link.is-active,.menu-link:hover{background-color:var(--color-primary-100);border-radius:4px;}
+    .menu-text{font-size:var(--font-primary);font-weight:500;color:var(--color-neutral-800);padding-left:8px;}
+    .menu-link.direct .menu-text{font-weight:400;color:var(--color-neutral-700);}
+    .sidebar-toggle{width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+    .sidebar-toggle::after{content:"▸";font-size:10px;color:var(--color-neutral-500);transition:transform .2s;}
+    .menu-item.open>.menu-link .sidebar-toggle::after{transform:rotate(90deg);}
+    .menu-children{display:none;margin-top:10px;padding-left:10px;}
+    .menu-item.open>.menu-children{display:block;}
+    .menu-link.direct .sidebar-toggle{display:none;}
+
+    .container{background-color:var(--color-white);}
+    .container>.contents-area{padding:0;background-color:var(--color-neutral-c50);align-items:stretch;min-height:calc(100vh - 67px);}
+    .container .sidebar{height:auto;min-height:100%;}
+    .maincontents{border-radius:32px 0 0 0;background-color:var(--color-white);width:100%;flex-grow:1;}
+    .maincontents>.contents-area{padding:38px 40px 40px 40px;flex-direction:column;align-items:flex-start;}
+
+    /* LayerPop (Modal center) */
+    .layerPop{display:none;flex-direction:column;position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;}
+    .layerPop.show{display:flex;}
+    .popBg{position:fixed;top:0;left:0;bottom:0;right:0;width:100%;height:100%;background-color:rgba(0,0,0,.35);z-index:0;}
+    .modal-center{margin:auto;background:var(--color-white);border-radius:12px;width:480px;padding:32px;position:relative;z-index:1;}
+
+    /* State chip */
+    .state-chip{min-width:60px;height:22px;text-align:center;padding:2px 10px;border-radius:4px;font-size:11px;font-weight:500;display:inline-block;}
+    .chip-green{background-color:#19973c1a;color:#19973c;}
+    .chip-blue{background-color:#457ce11a;color:#457ce1;}
+    .chip-gray{background-color:var(--color-neutral-300);color:var(--color-neutral-600);}
+    .chip-red{background-color:#e249491a;color:#e24949;}
+    .chip-orange{background-color:#f36d001a;color:#f36d00;}
+
+    /* Dashboard grid */
+    .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;}
+    .dash-grid-2{display:grid;grid-template-columns:2fr 1fr;gap:16px;width:100%;margin-top:16px;}
+    .dash-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;width:100%;margin-top:16px;}
+
+    /* Stat card */
+    .stat-card{background:var(--color-white);border-radius:12px;padding:20px 24px;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;}
+    .stat-card::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;}
+    .stat-card.c1::before{background:var(--color-secondary-500);}
+    .stat-card.c2::before{background:var(--color-primary-500);}
+    .stat-card.c3::before{background:#31bb48;}
+    .stat-card.c4::before{background:#ff4e4e;}
+    .stat-val{font-size:32px;font-weight:700;line-height:1.1;color:var(--color-neutral-900);}
+    .stat-label{font-size:var(--font-small);color:var(--color-neutral-600);font-weight:400;}
+    .stat-badge{font-size:11px;font-weight:500;padding:2px 8px;border-radius:100px;}
+    .badge-up{background:#31bb481a;color:#31bb48;}
+    .badge-dn{background:#ff4e4e1a;color:#ff4e4e;}
+
+    /* Chart placeholder */
+    .chart-placeholder{background:var(--color-neutral-c50);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--color-neutral-400);font-size:var(--font-small);}
+
+    /* Notice */
+    .notice-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--color-neutral-300);}
+    .notice-item:last-child{border-bottom:none;}
+
+    /* Quick action */
+    .quick-btn{background:var(--color-neutral-c50);border:1px solid var(--color-neutral-300);border-radius:8px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:all .2s;text-align:center;}
+    .quick-btn:hover{background:var(--color-secondary-100);border-color:var(--color-secondary-500);}
+    .quick-icon{width:40px;height:40px;border-radius:100%;display:flex;align-items:center;justify-content:center;}
+  </style>
+</head>
+<body>
+<div id="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="contents-area justify-between">
+      <div class="logo-area">
+        <div style="width:34px;height:34px;border-radius:8px;background-color:var(--color-blue);display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1" fill="white"/><rect x="11" y="2" width="7" height="7" rx="1" fill="white" opacity=".6"/><rect x="2" y="11" width="7" height="7" rx="1" fill="white" opacity=".6"/><rect x="11" y="11" width="7" height="7" rx="1" fill="white"/></svg>
+        </div>
+        <a href="#" class="logo-text"><span class="blue">COMPLY</span>SIGHT<span class="blue h2">Manager</span></a>
+      </div>
+      <ul class="gnb">
+        <li class="gnb-text">고객행복센터</li>
+        <div class="line"></div>
+        <li class="gnb-text">업무담당자 : <strong>홍길동</strong></li>
+        <li class="login-timeset">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#666" stroke-width="1.2"/><path d="M6 3v3l2 1.5" stroke="#666" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="text-gray-700">29:45</span>
+          <span class="state2">로그인연장</span>
+        </li>
+        <li><button class="btn transparent menubtn">☰</button></li>
+        <li><button class="btn transparent logoutbtn">⎋</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="contents-area">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="contents-area">
+          <div class="icon-sidebar">
+            <svg class="sidebar-top-shape" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M0 0V16H16C7.2 16 0 8.8 0 0Z" fill="#005CB9"/></svg>
+            <ul class="sidebar-icomenus">
+              <li><button class="sidebar-icomenu on" style="display:flex;align-items:center;justify-content:center;">
+                <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect width="18" height="2" rx="1" fill="white"/><rect y="6" width="18" height="2" rx="1" fill="white"/><rect y="12" width="12" height="2" rx="1" fill="white"/></svg>
+              </button></li>
+            </ul>
+          </div>
+          <div class="text-sidebar">
+            <div class="menu-groups">
+              <ul class="menu-group on">
+                <li class="menu-item">
+                  <a href="#" class="menu-link direct is-active"><span class="menu-text">대시보드</span></a>
+                </li>
+                <li class="menu-item open">
+                  <button class="menu-link" onclick="this.closest('.menu-item').classList.toggle('open')">
+                    <span class="menu-text">녹취 관리</span>
+                    <span class="sidebar-toggle"></span>
+                  </button>
+                  <ul class="menu-children">
+                    <li class="menu-item"><a href="#" class="menu-link direct"><span class="menu-text">상담 녹취 목록</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link direct"><span class="menu-text">이상 탐지</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link direct"><span class="menu-text">품질 평가</span></a></li>
+                  </ul>
+                </li>
+                <li class="menu-item">
+                  <button class="menu-link" onclick="this.closest('.menu-item').classList.toggle('open')">
+                    <span class="menu-text">사용자 관리</span>
+                    <span class="sidebar-toggle"></span>
+                  </button>
+                  <ul class="menu-children">
+                    <li class="menu-item"><a href="#" class="menu-link direct"><span class="menu-text">사용자 등록</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link direct"><span class="menu-text">권한 그룹</span></a></li>
+                  </ul>
+                </li>
+                <li class="menu-item">
+                  <a href="#" class="menu-link direct"><span class="menu-text">통계 & 리포트</span></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <section class="maincontents">
+        <div class="contents-area">
+
+          <!-- Title -->
+          <div class="title-layout">
+            <h1 class="page-title h1">대시보드</h1>
+            <ul class="breadcrumbs">
+              <li class="breadcrumb"><a href="#">홈</a></li>
+              <li class="breadcrumb"><a href="#">대시보드</a></li>
+            </ul>
+          </div>
+
+          <!-- Date filter row -->
+          <div class="flex justify-between align-center w-full mt-3" style="gap:12px;">
+            <p class="body2 text-gray-600">2025년 3월 9일 (일) 기준</p>
+            <div class="flex gx-2 align-center">
+              <div class="dropbox has-value" id="dperiod" onclick="toggleDropbox(this)" style="min-width:100px;max-width:130px;">
+                <p class="selected-text">이번 주</p>
+                <ul class="dropbox-option">
+                  <li class="selected" onclick="selectOpt(this,'dperiod')"><p class="option-text">이번 주</p></li>
+                  <li onclick="selectOpt(this,'dperiod')"><p class="option-text">이번 달</p></li>
+                  <li onclick="selectOpt(this,'dperiod')"><p class="option-text">지난 달</p></li>
+                  <li onclick="selectOpt(this,'dperiod')"><p class="option-text">올해</p></li>
+                </ul>
+              </div>
+              <button class="btn hfix-medium br-1 small btn-px-medium secondarybg-500 white">조회</button>
+            </div>
+          </div>
+
+          <!-- ── STAT CARDS ── -->
+          <div class="dash-grid mt-3">
+            <div class="stat-card c1">
+              <div class="flex justify-between align-center">
+                <p class="stat-label">전체 녹취 건수</p>
+                <span class="stat-badge badge-up">▲ 12%</span>
+              </div>
+              <p class="stat-val">12,847</p>
+              <p class="caption text-gray-500">지난 주 대비 +1,382건</p>
+            </div>
+            <div class="stat-card c2">
+              <div class="flex justify-between align-center">
+                <p class="stat-label">이상 탐지 건수</p>
+                <span class="stat-badge badge-dn">▼ 3%</span>
+              </div>
+              <p class="stat-val" style="color:var(--color-primary-500);">284</p>
+              <p class="caption text-gray-500">탐지율 2.2% (-0.3%p)</p>
+            </div>
+            <div class="stat-card c3">
+              <div class="flex justify-between align-center">
+                <p class="stat-label">품질 평가 완료</p>
+                <span class="stat-badge badge-up">▲ 5%</span>
+              </div>
+              <p class="stat-val" style="color:#31bb48;">3,412</p>
+              <p class="caption text-gray-500">완료율 91.4%</p>
+            </div>
+            <div class="stat-card c4">
+              <div class="flex justify-between align-center">
+                <p class="stat-label">미처리 항목</p>
+                <span class="stat-badge badge-dn">주의</span>
+              </div>
+              <p class="stat-val" style="color:#ff4e4e;">47</p>
+              <p class="caption text-gray-500">3건 SLA 초과 임박</p>
+            </div>
+          </div>
+
+          <!-- ── CHART + NOTICES ── -->
+          <div class="dash-grid-2">
+            <!-- Chart card -->
+            <div class="card br-2 p-4">
+              <div class="flex justify-between align-center mb-2">
+                <h2 class="h3 text-gray-900">일별 녹취 / 이상탐지 현황</h2>
+                <div class="flex gx-2">
+                  <span style="font-size:11px;color:var(--color-secondary-500);">● 녹취</span>
+                  <span style="font-size:11px;color:var(--color-primary-500);">● 이상탐지</span>
+                </div>
+              </div>
+              <!-- SVG bar chart simulation -->
+              <div style="height:200px;position:relative;padding-top:8px;">
+                <svg width="100%" height="192" viewBox="0 0 560 192" preserveAspectRatio="none">
+                  <!-- grid lines -->
+                  <line x1="0" y1="48" x2="560" y2="48" stroke="#eee" stroke-width="1"/>
+                  <line x1="0" y1="96" x2="560" y2="96" stroke="#eee" stroke-width="1"/>
+                  <line x1="0" y1="144" x2="560" y2="144" stroke="#eee" stroke-width="1"/>
+                  <!-- bars: 7 days -->
+                  <g>
+                    <rect x="10" y="80" width="30" height="112" rx="3" fill="#457ce1" opacity=".8"/>
+                    <rect x="44" y="20" width="30" height="172" rx="3" fill="#457ce1" opacity=".8"/>
+                    <rect x="78" y="60" width="30" height="132" rx="3" fill="#457ce1" opacity=".8"/>
+                    <rect x="112" y="40" width="30" height="152" rx="3" fill="#457ce1" opacity=".8"/>
+                    <rect x="146" y="90" width="30" height="102" rx="3" fill="#457ce1" opacity=".8"/>
+                    <rect x="180" y="30" width="30" height="162" rx="3" fill="#457ce1" opacity=".8"/>
+                    <rect x="214" y="55" width="30" height="137" rx="3" fill="#457ce1" opacity=".8"/>
+                    <!-- anomaly line -->
+                    <polyline points="25,160 59,130 93,150 127,120 161,170 195,140 229,155" fill="none" stroke="#339cd5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="25" cy="160" r="3" fill="#339cd5"/>
+                    <circle cx="59" cy="130" r="3" fill="#339cd5"/>
+                    <circle cx="93" cy="150" r="3" fill="#339cd5"/>
+                    <circle cx="127" cy="120" r="3" fill="#339cd5"/>
+                    <circle cx="161" cy="170" r="3" fill="#339cd5"/>
+                    <circle cx="195" cy="140" r="3" fill="#339cd5"/>
+                    <circle cx="229" cy="155" r="3" fill="#339cd5"/>
+                  </g>
+                  <!-- labels -->
+                  <text x="18" y="188" font-size="9" fill="#999">3/3</text>
+                  <text x="52" y="188" font-size="9" fill="#999">3/4</text>
+                  <text x="86" y="188" font-size="9" fill="#999">3/5</text>
+                  <text x="120" y="188" font-size="9" fill="#999">3/6</text>
+                  <text x="154" y="188" font-size="9" fill="#999">3/7</text>
+                  <text x="188" y="188" font-size="9" fill="#999">3/8</text>
+                  <text x="222" y="188" font-size="9" fill="#999">3/9</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Notice card -->
+            <div class="card br-2 p-4">
+              <div class="flex justify-between align-center mb-2">
+                <h2 class="h3 text-gray-900">시스템 공지</h2>
+                <button class="btn transparent small" style="color:var(--color-secondary-500);font-size:12px;flex:0;padding:0;">전체보기 ›</button>
+              </div>
+              <div>
+                <div class="notice-item">
+                  <span class="state-chip chip-red" style="flex-shrink:0;margin-top:1px;">긴급</span>
+                  <div>
+                    <p class="body2 text-gray-900">녹취 서버 점검 안내 (3/15 02:00~04:00)</p>
+                    <p class="caption text-gray-500 mt-1">2025-03-08</p>
+                  </div>
+                </div>
+                <div class="notice-item">
+                  <span class="state-chip chip-blue" style="flex-shrink:0;margin-top:1px;">안내</span>
+                  <div>
+                    <p class="body2 text-gray-900">품질평가 기준 업데이트 안내</p>
+                    <p class="caption text-gray-500 mt-1">2025-03-05</p>
+                  </div>
+                </div>
+                <div class="notice-item">
+                  <span class="state-chip chip-gray" style="flex-shrink:0;margin-top:1px;">공지</span>
+                  <div>
+                    <p class="body2 text-gray-900">1분기 이상탐지 리포트 배포 안내</p>
+                    <p class="caption text-gray-500 mt-1">2025-03-01</p>
+                  </div>
+                </div>
+                <div class="notice-item">
+                  <span class="state-chip chip-green" style="flex-shrink:0;margin-top:1px;">완료</span>
+                  <div>
+                    <p class="body2 text-gray-900">v2.4.1 패치 배포 완료</p>
+                    <p class="caption text-gray-500 mt-1">2025-02-28</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── RECENT TABLE + QUICK ACTIONS ── -->
+          <div class="dash-grid-2" style="grid-template-columns:1fr 280px;">
+
+            <!-- Recent records table -->
+            <div class="card br-2 p-4">
+              <div class="flex justify-between align-center mb-2">
+                <h2 class="h3 text-gray-900">최근 녹취 현황</h2>
+                <button class="btn hfix-medium br-1 small btn-px-medium whitebg" style="max-width:100px;font-size:12px;">목록 보기</button>
+              </div>
+              <table class="table w-full">
+                <thead>
+                  <tr>
+                    <th>No</th><th>상담원</th><th>고객</th><th>통화시간</th><th>일시</th><th>상태</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr onclick="openModal()">
+                    <td>284</td><td>김수진</td><td>이철수</td><td>04:32</td><td>09:14</td>
+                    <td><span class="state-chip chip-red">이상감지</span></td>
+                  </tr>
+                  <tr onclick="openModal()">
+                    <td>283</td><td>박민준</td><td>최유나</td><td>07:15</td><td>08:58</td>
+                    <td><span class="state-chip chip-green">정상</span></td>
+                  </tr>
+                  <tr onclick="openModal()">
+                    <td>282</td><td>이지영</td><td>홍길동</td><td>02:48</td><td>08:33</td>
+                    <td><span class="state-chip chip-blue">검토중</span></td>
+                  </tr>
+                  <tr onclick="openModal()">
+                    <td>281</td><td>정태훈</td><td>박서연</td><td>09:01</td><td>08:10</td>
+                    <td><span class="state-chip chip-green">정상</span></td>
+                  </tr>
+                  <tr onclick="openModal()">
+                    <td>280</td><td>오하은</td><td>강민호</td><td>05:59</td><td>07:52</td>
+                    <td><span class="state-chip chip-orange">보류</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Quick actions -->
+            <div class="flex flex-column" style="gap:16px;">
+              <!-- My tasks card -->
+              <div class="card br-2 p-4" style="flex:1;">
+                <h2 class="h3 text-gray-900 mb-2">내 할 일</h2>
+                <div class="flex flex-column" style="gap:10px;">
+                  <div class="flex justify-between align-center">
+                    <p class="body2 text-gray-700">평가 대기</p>
+                    <span style="font-size:18px;font-weight:700;color:var(--color-secondary-500);">23</span>
+                  </div>
+                  <div class="flex justify-between align-center">
+                    <p class="body2 text-gray-700">검토 요청</p>
+                    <span style="font-size:18px;font-weight:700;color:var(--color-primary-500);">7</span>
+                  </div>
+                  <div class="flex justify-between align-center">
+                    <p class="body2 text-gray-700">미처리 이상탐지</p>
+                    <span style="font-size:18px;font-weight:700;color:#ff4e4e;">12</span>
+                  </div>
+                  <div style="height:1px;background:var(--color-neutral-300);margin:4px 0;"></div>
+                  <div class="flex justify-between align-center">
+                    <p class="body2 text-gray-700">오늘 완료</p>
+                    <span style="font-size:18px;font-weight:700;color:#31bb48;">18</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick action buttons -->
+              <div class="card br-2 p-4" style="flex:0;">
+                <h2 class="h3 text-gray-900 mb-2">빠른 실행</h2>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <button class="quick-btn" onclick="openModal()">
+                    <div class="quick-icon secondarybg-100">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="#457ce1" stroke-width="1.5"/><path d="M10 6v4l3 2" stroke="#457ce1" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <span class="caption text-gray-700">녹취 조회</span>
+                  </button>
+                  <button class="quick-btn" onclick="openModal()">
+                    <div class="quick-icon primarybg-100">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10h14M10 3v14" stroke="#339cd5" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <span class="caption text-gray-700">사용자 등록</span>
+                  </button>
+                  <button class="quick-btn">
+                    <div class="quick-icon" style="background:#31bb481a;">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="#31bb48" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="#31bb48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <span class="caption text-gray-700">품질 평가</span>
+                  </button>
+                  <button class="quick-btn">
+                    <div class="quick-icon" style="background:#f36d001a;">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3L3 17h14L10 3Z" stroke="#f36d00" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4M10 14v1" stroke="#f36d00" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <span class="caption text-gray-700">이상 알림</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:40px;"></div>
+
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- CENTER MODAL -->
+  <div class="layerPop" id="centerModal">
+    <div class="popBg" onclick="closeModal()"></div>
+    <div class="modal-center">
+      <div class="flex justify-between align-center mb-3">
+        <h2 class="h2 text-gray-900">녹취 상세 조회</h2>
+        <button class="btn transparent" onclick="closeModal()" style="font-size:20px;line-height:1;padding:4px;flex:0;">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+        <div>
+          <p class="label mb-1">상담원</p>
+          <input type="text" value="김수진" readonly>
+        </div>
+        <div>
+          <p class="label mb-1">고객명</p>
+          <input type="text" value="이철수" readonly>
+        </div>
+        <div>
+          <p class="label mb-1">녹취 일시</p>
+          <input type="text" value="2025-03-09 09:14:22" readonly>
+        </div>
+        <div>
+          <p class="label mb-1">통화 시간</p>
+          <input type="text" value="04:32" readonly>
+        </div>
+        <div style="grid-column:span 2;">
+          <p class="label mb-1">탐지 유형</p>
+          <input type="text" value="부적절 발언 가능성 (신뢰도 87%)" readonly>
+        </div>
+      </div>
+      <div style="background:var(--color-neutral-c50);border:1px solid var(--color-neutral-300);border-radius:6px;padding:12px 16px;margin-bottom:16px;">
+        <p class="caption text-gray-700" style="line-height:1.8;">… 상담 도중 고객이 취소 요청을 했으나, 상담원이 <strong style="color:var(--color-red);">"그런 건 안 됩니다"</strong> 라고 단정적으로 응답한 구간이 탐지되었습니다. 추가 검토가 필요합니다.</p>
+      </div>
+      <div class="buttons gx-2">
+        <button class="btn hfix-medium br-1 body1 btn-px-medium whitebg" onclick="closeModal()">닫기</button>
+        <button class="btn hfix-medium br-1 body1 btn-px-medium secondarybg-500 white">검토 완료 처리</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+  function toggleDropbox(el) {
+    const opt = el.querySelector('.dropbox-option');
+    el.classList.toggle('active');
+    if(opt) opt.classList.toggle('active');
+  }
+  function selectOpt(li, id) {
+    const el = document.getElementById(id);
+    const txt = el.querySelector('.selected-text');
+    txt.textContent = li.querySelector('.option-text').textContent;
+    el.classList.remove('active'); el.classList.add('has-value');
+    el.querySelector('.dropbox-option').classList.remove('active');
+  }
+  function openModal(){ document.getElementById('centerModal').classList.add('show'); }
+  function closeModal(){ document.getElementById('centerModal').classList.remove('show'); }
+  document.addEventListener('click', e => {
+    document.querySelectorAll('.dropbox.active').forEach(db => {
+      if(!db.contains(e.target)){ db.classList.remove('active'); const o=db.querySelector('.dropbox-option'); if(o) o.classList.remove('active'); }
+    });
+  });
+</script>
+</body>
+</html>

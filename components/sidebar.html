@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>어드민 UI 정리-사이드바</title>
+	<link rel="stylesheet" href="../css/common.css">
+	<link rel="stylesheet" href="../css/spacing.css">
+</head>
+
+<body>
+	<div id="wrapper">
+		<!-- Start: sidebar -->
+		<aside class="sidebar">
+			<div class="contents-area">
+				<!-- Start: 아이콘 메뉴 영역 -->
+				<div class="icon-sidebar">
+					<svg class="sidebar-top-shape" width="16" height="16" viewBox="0 0 16 16" fill="none"
+						xmlns="http://www.w3.org/2000/svg">
+						<path d="M0 0V16H16C7.2 16 0 8.8 0 0Z" fill="#005CB9" />
+					</svg>
+					<ul class="sidebar-icomenus">
+						<li>
+							<button type="button" class="sidebar-icomenu sidemenu1" data-menu="menu-1"
+								aria-label="메뉴 그룹 1"></button>
+						</li>
+						<li>
+							<button type="button" class="sidebar-icomenu sidemenu2" data-menu="menu-2"
+								aria-label="메뉴 그룹 2"></button>
+						</li>
+						<li>
+							<button type="button" class="sidebar-icomenu sidemenu1" data-menu="menu-3"
+								aria-label="메뉴 그룹 3"></button>
+						</li>
+						<li>
+							<button type="button" class="sidebar-icomenu sidemenu1" data-menu="menu-4"
+								aria-label="메뉴 그룹 4"></button>
+						</li>
+					</ul>
+				</div>
+				<!-- // End: 아이콘 메뉴 영역 -->
+
+				<!-- Start: 텍스트 메뉴 영역-->
+				<div class="text-sidebar">
+					<div class="menu-groups">
+						<ul class="menu-group" data-menu="menu-1">
+							<li class="menu-item">
+								<button type="button" class="menu-link" aria-expanded="false">
+									<span class="menu-text">
+										1Depth 메뉴
+									</span>
+									<span class="sidebar-toggle" aria-hidden="true"></span>
+								</button>
+								<ul class="menu-children">
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt="" class="menu-insert" />
+												2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link direct" aria-expanded="false">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt=""
+													class="menu-insert" />2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+												</a>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li class="menu-item">
+								<button type="button" class="menu-link" aria-expanded="false">
+									<span class="menu-text">
+										1Depth 메뉴
+									</span>
+									<span class="sidebar-toggle" aria-hidden="true"></span>
+								</button>
+								<ul class="menu-children">
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt="" class="menu-insert" />
+												2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link direct" aria-expanded="false">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt=""
+													class="menu-insert" />2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+												</a>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+						</ul>
+						<ul class="menu-group" data-menu="menu-2">
+							<li class="menu-item">
+								<button type="button" class="menu-link" aria-expanded="false">
+									<span class="menu-text">
+										1Depth 메뉴-1
+									</span>
+									<span class="sidebar-toggle" aria-hidden="true"></span>
+								</button>
+								<ul class="menu-children">
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt="" class="menu-insert" />
+												2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link direct" aria-expanded="false">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt=""
+													class="menu-insert" />2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+												</a>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li class="menu-item">
+								<button type="button" class="menu-link" aria-expanded="false">
+									<span class="menu-text">
+										1Depth 메뉴-1
+									</span>
+									<span class="sidebar-toggle" aria-hidden="true"></span>
+								</button>
+								<ul class="menu-children">
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt="" class="menu-insert" />
+												2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link direct" aria-expanded="false">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt=""
+													class="menu-insert" />2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+												</a>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+						</ul>
+						<ul class="menu-group" data-menu="menu-3">
+							<li class="menu-item">
+								<button type="button" class="menu-link" aria-expanded="false">
+									<span class="menu-text">
+										1Depth 메뉴-2
+									</span>
+									<span class="sidebar-toggle" aria-hidden="true"></span>
+								</button>
+								<ul class="menu-children">
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt="" class="menu-insert" />
+												2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link direct" aria-expanded="false">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt=""
+													class="menu-insert" />2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+												</a>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li class="menu-item">
+								<button type="button" class="menu-link" aria-expanded="false">
+									<span class="menu-text">
+										1Depth 메뉴-2
+									</span>
+									<span class="sidebar-toggle" aria-hidden="true"></span>
+								</button>
+								<ul class="menu-children">
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt="" class="menu-insert" />
+												2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<button type="button" class="menu-link direct" aria-expanded="false">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</button>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text">
+														<img src="../assets/icons/tree_coner.svg" alt=""
+															class="menu-insert" />3depth
+													</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">
+												<img src="../assets/icons/tree_coner.svg" alt=""
+													class="menu-insert" />2depth
+											</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+												</a>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct">
+													<span class="menu-text"> <img src="../assets/icons/tree_coner.svg"
+															alt="" class="menu-insert" />3depth</span>
+													<span class="sidebar-toggle" aria-hidden="true"></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+						</ul>
+						<ul class="menu-group" data-menu="menu-4">
+							<li class="menu-item">
+								<button type="button" class="menu-link" aria-expanded="false">
+									<span class="menu-text">1Depth 메뉴-3</span>
+									<span class="sidebar-toggle" aria-hidden="true"></span>
+								</button>
+								<ul class="menu-children">
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">2depth</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<a class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">3depth</span>
+												</a>
+											</li>
+											<li class="menu-item ">
+												<a href="#" class="menu-link sub">
+													<span class="menu-text">3depth</span>
+												</a>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">2depth</span>
+											<span class="sidebar-toggle" aria-hidden="true"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<a class="menu-link sub" aria-expanded="false">
+													<span class="menu-text">3depth</span>
+												</a>
+											</li>
+											<li class="menu-item ">
+												<a href="#" class="menu-link sub">
+													<span class="menu-text">3depth</span>
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+							<li class="menu-item">
+								<button type="button" class="menu-link" aria-expanded="false">
+									<span class="menu-text">1Depth 메뉴-3</span>
+									<span class="sidebar-toggle" aria-hidden="true"></span>
+								</button>
+								<ul class="menu-children">
+									<li class="menu-item">
+										<button type="button" class="menu-link sub" aria-expanded="false">
+											<span class="menu-text">2depth</span>
+										</button>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<!-- // End: 텍스트 메뉴 영역-->
+			</div>
+		</aside>
+		<!-- //End: sidebar -->
+	</div>
+	<script src="../assets/jquery/jquery-3.1.1.min.js"></script>
+	<script src="../js/common.js"></script>
+</body>
+
+</html>

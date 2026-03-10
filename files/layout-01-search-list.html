@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Layout 01 – 검색 목록 페이지</title>
+
+	<style>
+		/* ── Reset & Variables ── */
+		:root {
+			--color-primary-100: #339cd51a;
+			--color-primary-300: #e6f3fa;
+			--color-primary-500: #339cd5;
+			--color-secondary-20: #457ce105;
+			--color-secondary-100: #457ce11a;
+			--color-secondary-500: #457ce1;
+			--color-neutral-c50: #f9fafc;
+			--color-neutral-c100: #e9ecf3;
+			--color-neutral-c200: #edf0f6;
+			--color-neutral-c300: #e0e4ed;
+			--color-neutral-50: #f7f7f7;
+			--color-neutral-100: #f9fafc;
+			--color-neutral-200: #edf0f6;
+			--color-neutral-300: #eeeeee;
+			--color-neutral-400: #d7d7d7;
+			--color-neutral-500: #bbbbbb;
+			--color-neutral-600: #929292;
+			--color-neutral-700: #666666;
+			--color-neutral-800: #333333;
+			--color-neutral-900: #111111;
+			--color-white: #fff;
+			--color-black: #000;
+			--color-red: #e24949;
+			--color-blue: #005cb9;
+			--color-green: #19973c;
+			--background-default: var(--color-neutral-c50);
+			--background-disabled: var(--color-neutral-50);
+			--background-white: var(--color-white);
+			--font-xsmall: 12px;
+			--font-small: 14px;
+			--font-primary: 16px;
+			--font-medium: 18px;
+			--font-large: 24px;
+			--layout-type1: 1560px;
+			--layout-type2: 1280px;
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			border: 0;
+			box-sizing: border-box;
+			vertical-align: baseline;
+			font-family: 'Segoe UI', system-ui, sans-serif;
+		}
+
+		html {
+			font-size: 16px;
+		}
+
+		body {
+			line-height: 1.5;
+			background: var(--color-neutral-c50);
+		}
+
+		table {
+			border-collapse: collapse;
+			table-layout: fixed;
+			width: 100%;
+			position: relative;
+		}
+
+		p {
+			color: var(--color-neutral-900);
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+		ul,
+		li {
+			list-style: none;
+		}
+
+		label {
+			display: inline-flex;
+			align-items: center;
+			column-gap: 8px;
+			cursor: pointer;
+		}
+
+		*:focus-visible {
+			outline: none;
+		}
+
+		/* ── Typography ── */
+		h1,
+		.h1 {
+			font-size: var(--font-large);
+			font-weight: 600;
+			line-height: 32px;
+			letter-spacing: -0.48px;
+		}
+
+		h2,
+		.h2 {
+			font-size: var(--font-medium);
+			font-weight: 600;
+			line-height: 26px;
+			letter-spacing: -0.36px;
+		}
+
+		.body1 {
+			font-size: var(--font-primary);
+			font-weight: 400;
+			line-height: 24px;
+			letter-spacing: -0.36px;
+		}
+
+		.body2 {
+			font-size: var(--font-small);
+			font-weight: 400;
+			line-height: 22px;
+			letter-spacing: -0.32px;
+		}
+
+		.caption {
+			font-size: var(--font-xsmall);
+			font-weight: 400;
+			line-height: 18px;
+			letter-spacing: -0.24px;
+		}
+
+		/* ── Flex helpers ── */
+		.flex {
+			display: flex !important;
+		}
+
+		.flex-column {
+			flex-direction: column !important;
+		}
+
+		.align-center {
+			align-items: center !important;
+		}
+
+		.align-end {
+			align-items: flex-end !important;
+		}
+
+		.justify-between {
+			justify-content: space-between !important;
+		}
+
+		.txt-right {
+			text-align: right !important;
+		}
+
+		.txt-center {
+			text-align: center !important;
+		}
+
+		/* ── Colors ── */
+		.text-gray-600 {
+			color: var(--color-neutral-600);
+		}
+
+		.text-gray-700 {
+			color: var(--color-neutral-700);
+		}
+
+		.text-gray-800 {
+			color: var(--color-neutral-800);
+		}
+
+		.text-gray-900 {
+			color: var(--color-neutral-900);
+		}
+
+		.text-error {
+			color: var(--color-red);
+		}
+
+		.white {
+			color: var(--color-white) !important;
+		}
+
+		.blue {
+			color: var(--color-blue) !important;
+		}
+
+		.secondarybg-500 {
+			background-color: var(--color-secondary-500);
+		}
+
+		.secondarybg-100 {
+			background-color: var(--color-secondary-100);
+		}
+
+		.primarybg-100 {
+			background-color: var(--color-primary-100);
+		}
+
+		.greenbg {
+			background-color: var(--color-green);
+		}
+
+		.greenbg-10 {
+			background-color: #19973c1a;
+		}
+
+		.bg-state8 {
+			background-color: #3a79d8;
+		}
+
+		.transparent {
+			background-color: transparent;
+		}
+
+		/* ── Spacing ── */
+		.mt-2 {
+			margin-top: 8px;
+		}
+
+		.mt-3 {
+			margin-top: 16px;
+		}
+
+		.mt-4 {
+			margin-top: 24px;
+		}
+
+		.mb-2 {
+			margin-bottom: 8px;
+		}
+
+		.p-3 {
+			padding: 16px;
+		}
+
+		.p-4 {
+			padding: 24px;
+		}
+
+		.p-small {
+			padding: 9px 12px !important;
+		}
+
+		.gx-1 {
+			column-gap: 4px;
+		}
+
+		.gx-2 {
+			column-gap: 6px;
+		}
+
+		.gx-3 {
+			column-gap: 8px;
+		}
+
+		.gx-4 {
+			column-gap: 12px;
+		}
+
+		.gx-5 {
+			column-gap: 16px;
+		}
+
+		.gy-2 {
+			row-gap: 6px;
+		}
+
+		.gy-3 {
+			row-gap: 8px;
+		}
+
+		/* ── Radius ── */
+		.br-1 {
+			border-radius: 4px;
+		}
+
+		.br-2 {
+			border-radius: 8px;
+		}
+
+		.br-5 {
+			border-radius: 16px;
+		}
+
+		/* ── Width ── */
+		.w-full {
+			width: 100% !important;
+			max-width: 100% !important;
+		}
+
+		.h-full {
+			height: 100% !important;
+		}
+
+		.col {
+			flex: 1 0 0;
+		}
+
+		.hfix-medium {
+			height: 36px;
+		}
+
+		/* ── Button ── */
+		.btn {
+			cursor: pointer;
+			padding: 10px 20px;
+			white-space: nowrap;
+			flex: 1;
+			max-width: 100%;
+			transition: .3s;
+			position: relative;
+		}
+
+		.btn::after {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0);
+			transition: .2s;
+			border-radius: 4px;
+		}
+
+		.btn:hover::after {
+			background: rgba(0, 0, 0, .1);
+		}
+
+		.btn:active::after {
+			background: rgba(0, 0, 0, .2);
+		}
+
+		.btn.small {
+			font-size: var(--font-small);
+			font-weight: 400;
+			border-radius: 4px;
+		}
+
+		.btn-px-small {
+			padding: 0 10px;
+		}
+
+		.btn-px-medium {
+			padding: 0 20px;
+		}
+
+		.btn.body1 {
+			font-size: var(--font-primary);
+		}
+
+		.btn:disabled,
+		.btn.disabled {
+			background-color: var(--color-neutral-500);
+			color: var(--color-white);
+			cursor: default;
+		}
+
+		.btn.whitebg {
+			color: var(--color-neutral-900);
+			background-color: var(--color-white);
+			border: 1px solid var(--color-neutral-900);
+		}
+
+		.btn.secondarybg-500 {
+			color: var(--color-white);
+		}
+
+		.btn.icon-large {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 4px;
+			text-align: center;
+			vertical-align: middle;
+			line-height: 0;
+			padding: 0;
+		}
+
+		.btn.icon-large::after {
+			content: none;
+		}
+
+		.btn.icon-large {
+			width: 24px;
+			height: 24px;
+		}
+
+		.btn.transparent {
+			background-color: transparent;
+		}
+
+		.searchbtn {
+			min-width: 80px;
+			min-height: 36px;
+			height: 100%;
+			padding: 0 20px;
+			text-align: center;
+			background-color: var(--color-white);
+			border: 1px solid var(--color-secondary-500);
+			border-radius: 4px;
+			color: var(--color-secondary-500);
+			font-size: var(--font-primary);
+			font-weight: 500;
+		}
+
+		.searchbtn:hover {
+			background-color: var(--color-secondary-500);
+			color: var(--color-white);
+		}
+
+		.refreshicobtn {
+			width: 36px;
+			padding: 10px 0;
+			min-height: 36px;
+			height: 100%;
+			background-color: var(--color-secondary-100);
+			border: 1px solid var(--color-secondary-500);
+			border-radius: 4px;
+			flex: 0 0 auto;
+			cursor: pointer;
+			font-size: 0;
+		}
+
+		.outline-info {
+			border-color: var(--color-primary-500) !important;
+		}
+
+		.buttons {
+			display: flex;
+			position: relative;
+		}
+
+		/* ── Input ── */
+		input {
+			padding: 6px 12px;
+			border: 1px solid;
+			border-color: var(--color-neutral-300);
+			border-radius: 4px;
+			background-color: var(--color-white);
+			color: var(--color-black);
+			font-size: 16px;
+			flex: 1 1 0;
+			min-width: 0;
+			min-height: 36px;
+			width: 100%;
+			transition: border-color .3s ease-in-out;
+		}
+
+		input::placeholder {
+			color: var(--color-neutral-600);
+		}
+
+		input:focus {
+			border-color: var(--color-secondary-500);
+		}
+
+		input[type="checkbox"] {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			border: 0;
+			padding: 0;
+		}
+
+		.chk-txt {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 14px;
+			color: var(--color-neutral-900);
+			cursor: pointer;
+		}
+
+		.chk-txt.box::before {
+			content: "";
+			width: 20px;
+			height: 20px;
+			background-color: var(--color-white);
+			border: 2px solid var(--color-neutral-400);
+			border-radius: 3px;
+			display: inline-block;
+			transition: all .2s;
+		}
+
+		.chk-input:checked+.chk-txt.box::before {
+			background-color: var(--color-secondary-500);
+			border-color: var(--color-secondary-500);
+		}
+
+		/* ── Searchbox ── */
+		.searchbox {
+			position: relative;
+			display: flex;
+			align-items: center;
+			max-width: 100%;
+			padding: 6px 12px;
+			border: 1px solid;
+			border-color: var(--color-neutral-300);
+			border-radius: 4px;
+			background-color: var(--color-white);
+			font-size: 16px;
+			flex: 1 1 0;
+			min-height: 36px;
+			transition: all .3s ease;
+		}
+
+		.searchbox input {
+			border: transparent;
+			background: transparent;
+			padding: 0;
+			min-height: auto;
+		}
+
+		.searchbox-xlarge {
+			width: 350px;
+			max-width: 100%;
+			flex: 0 0 auto;
+		}
+
+		.searchicobtn {
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: 16px;
+			background-color: transparent;
+			width: 20px;
+			height: 20px;
+			cursor: pointer;
+			font-size: 0;
+			border: none;
+		}
+
+		/* ── Dropbox ── */
+		.dropbox {
+			cursor: pointer;
+			position: relative;
+			flex: 1 1 0;
+			padding: 6px 8px 6px 12px;
+			border: 1px solid;
+			border-color: var(--color-neutral-300);
+			border-radius: 4px;
+			background-color: var(--color-white);
+			min-width: 150px;
+			max-width: 200px;
+			height: 36px;
+			transition: border-color .3s ease-in-out;
+			user-select: none;
+		}
+
+		.dropbox::after {
+			position: absolute;
+			content: "";
+			top: 50%;
+			right: 12px;
+			transform: translateY(-50%);
+			transition: all .3s ease;
+			width: 0;
+			height: 0;
+			border-left: 5px solid transparent;
+			border-right: 5px solid transparent;
+			border-top: 6px solid var(--color-neutral-600);
+		}
+
+		.dropbox.active::after {
+			transform: translateY(-50%) rotate(180deg);
+		}
+
+		.dropbox.w-full {
+			min-width: auto;
+			max-width: none;
+			width: 100%;
+		}
+
+		.selected-text {
+			color: var(--color-neutral-500);
+			font-size: var(--font-primary);
+			font-weight: 300;
+			line-height: 24px;
+			text-align: left;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			padding-right: 20px;
+		}
+
+		.dropbox.has-value .selected-text,
+		.selected-text.active {
+			color: var(--color-black);
+			font-weight: 400;
+		}
+
+		.dropbox-option {
+			background-color: var(--color-white);
+			border: 1px solid var(--color-neutral-900);
+			border-radius: 4px;
+			position: absolute;
+			top: 110%;
+			left: 0;
+			width: 100%;
+			z-index: 10;
+			display: none;
+		}
+
+		.dropbox-option.active {
+			display: block;
+		}
+
+		.dropbox-option li {
+			padding: 6px 8px;
+			cursor: pointer;
+			transition: background-color .3s;
+		}
+
+		.dropbox-option li:hover {
+			background-color: var(--color-secondary-100);
+		}
+
+		.option-text {
+			font-size: var(--font-primary);
+			color: var(--color-neutral-900);
+			font-weight: 400;
+			text-align: left;
+		}
+
+		.dropbox-option li.selected .option-text {
+			color: var(--color-secondary-500);
+		}
+
+		.dropbox-xlarge {
+			width: 350px;
+			max-width: 100%;
+			flex: 0 0 auto;
+		}
+
+		.open-up .dropbox-option {
+			top: auto;
+			bottom: 110%;
+		}
+
+		/* ── Label ── */
+		.label {
+			font-size: var(--font-small);
+			font-weight: 400;
+			color: var(--color-neutral-700);
+			min-width: 80px;
+			padding-top: 5px;
+			display: inline-flex;
+			align-items: center;
+			gap: 2px;
+		}
+
+		.info-desc {
+			display: flex;
+			align-items: center;
+			background-repeat: no-repeat;
+			background-size: 12px;
+			background-position: left center;
+			padding-left: 16px;
+		}
+
+		/* ── Searchform ── */
+		.searchform {
+			width: 100%;
+			border: 1px solid;
+			border-color: var(--color-neutral-300);
+			background-color: var(--color-neutral-c50);
+			border-radius: 6px;
+			padding: 16px 12px;
+			display: flex;
+			column-gap: 24px;
+			margin-top: 8px;
+		}
+
+		.searchgroup {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			flex: 1;
+			gap: 24px;
+		}
+
+		.ifg-area {
+			padding-top: 0;
+			display: flex;
+			gap: 24px;
+			max-width: 100%;
+		}
+
+		.ifg-area.type1 {
+			flex-direction: column;
+		}
+
+		.ifg-unit {
+			display: flex;
+			align-items: flex-start;
+			justify-content: flex-start;
+		}
+
+		.ifg-unit.type1 {
+			flex-direction: column;
+			gap: 9px;
+		}
+
+		/* ── Table ── */
+		.table {
+			table-layout: auto;
+			border-bottom: 1px solid;
+			border-color: var(--color-neutral-300);
+		}
+
+		thead {
+			border-top: 1px solid;
+			border-color: var(--color-neutral-900);
+		}
+
+		tbody {
+			border-top: 1px solid var(--color-neutral-400);
+		}
+
+		tbody tr:hover {
+			background-color: var(--color-secondary-100);
+			cursor: pointer;
+		}
+
+		th {
+			font-size: var(--font-small);
+			color: var(--color-neutral-600);
+			font-weight: 400;
+			padding: 14px 20px;
+			vertical-align: middle;
+			text-align: center;
+		}
+
+		th.p-small {
+			padding: 9px 12px;
+		}
+
+		td {
+			border-bottom: 1px solid;
+			border-color: var(--color-neutral-300);
+			padding: 11px 12px;
+			vertical-align: middle;
+			text-align: center;
+			color: var(--color-neutral-800);
+			font-size: var(--font-primary);
+			line-height: 24px;
+			font-weight: 400;
+		}
+
+		.center-item {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.ico {
+			object-fit: cover;
+			width: 16px;
+			height: 16px;
+			display: block;
+		}
+
+		/* ── Pagination ── */
+		.pagination-area {
+			margin: 12px 0;
+			height: 40px;
+			width: 100%;
+			position: relative;
+		}
+
+		.pagination-area .dropbox {
+			position: absolute;
+			top: 50%;
+			left: 0;
+			transform: translateY(-50%);
+		}
+
+		.pagination {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			column-gap: 12px;
+			width: max-content;
+		}
+
+		.pagenums {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.pagenum {
+			width: 36px;
+			height: 36px;
+			border: 1px solid transparent;
+			border-radius: 4px;
+			background-color: var(--color-white);
+			color: var(--color-neutral-500);
+			align-content: center;
+			cursor: pointer;
+			text-align: center;
+			padding: 0;
+			font-size: var(--font-primary);
+			font-weight: 400;
+		}
+
+		.pagenum.active {
+			color: var(--color-blue);
+			font-weight: 500;
+		}
+
+		.pagearrows {
+			display: flex;
+			align-items: center;
+			column-gap: 4px;
+		}
+
+		.pagearrow {
+			width: 36px;
+			height: 36px;
+			display: inline-flex;
+			justify-content: center;
+			align-items: center;
+			background-color: var(--color-white);
+			padding: 0;
+		}
+
+		.pico {
+			display: inline-block;
+			width: 8px;
+			height: 8px;
+			border-left: 2px solid var(--color-neutral-500);
+			border-bottom: 2px solid var(--color-neutral-500);
+		}
+
+		.pico-prev {
+			transform: rotate(45deg);
+		}
+
+		.pico-next {
+			transform: rotate(-135deg);
+		}
+
+		.pico-first {
+			position: relative;
+		}
+
+		.pico-first::before {
+			content: "";
+			position: absolute;
+			left: -6px;
+			width: 8px;
+			height: 8px;
+			border-left: 2px solid var(--color-neutral-500);
+			border-bottom: 2px solid var(--color-neutral-500);
+			transform: rotate(45deg);
+		}
+
+		.pico-last {
+			position: relative;
+		}
+
+		.pico-last::before {
+			content: "";
+			position: absolute;
+			right: -6px;
+			width: 8px;
+			height: 8px;
+			border-left: 2px solid var(--color-neutral-500);
+			border-bottom: 2px solid var(--color-neutral-500);
+			transform: rotate(-135deg);
+		}
+
+		/* ── Sec-title ── */
+		.sec-title {
+			width: 100%;
+			min-height: 68px;
+			display: inline-flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			border-bottom: 1px solid;
+			border-color: var(--color-neutral-900);
+			padding-bottom: 8px;
+			padding-top: 38px;
+			margin-bottom: 8px;
+		}
+
+		.sec-title.no-bottomline {
+			border-bottom: none;
+		}
+
+		/* ── Breadcrumb ── */
+		.title-layout {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			column-gap: 10px;
+			width: 100%;
+		}
+
+		.page-title {
+			display: flex;
+			align-items: center;
+			column-gap: 4px;
+		}
+
+		.breadcrumbs {
+			display: flex;
+		}
+
+		.breadcrumb {
+			position: relative;
+			display: flex;
+			align-items: center;
+		}
+
+		.breadcrumb::after {
+			display: inline-block;
+			content: "›";
+			margin: 0 4px;
+			color: var(--color-neutral-400);
+		}
+
+		.breadcrumb:last-child::after {
+			content: none;
+		}
+
+		.breadcrumb a {
+			color: var(--color-neutral-600);
+			font-size: var(--font-xsmall);
+			font-weight: 400;
+		}
+
+		/* ── Header ── */
+		.header {
+			background-color: var(--color-neutral-c50);
+			display: block;
+			width: 100%;
+			height: 67px;
+			border-bottom: 1px solid var(--color-neutral-c300);
+		}
+
+		.contents-area {
+			display: flex;
+			align-items: center;
+			width: 100%;
+			height: 100%;
+			padding: 17px 40px 17px 20px;
+		}
+
+		.logo-area {
+			display: flex;
+			align-items: center;
+		}
+
+		.logo-text {
+			font-size: 21px;
+			line-height: 26px;
+			letter-spacing: -0.42px;
+			font-weight: 600;
+			color: var(--color-neutral-900);
+			padding-left: 10px;
+		}
+
+		.logo-text .h2 {
+			padding-left: 12px;
+		}
+
+		.gnb {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+		}
+
+		.gnb-text {
+			font-size: var(--font-small);
+			color: var(--color-neutral-800);
+		}
+
+		.line {
+			width: 1px;
+			height: 12px;
+			border-left: 1px solid;
+			border-color: var(--color-neutral-400);
+		}
+
+		.login-timeset {
+			background-color: var(--color-neutral-c200);
+			padding: 10px;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			height: 24px;
+			border-radius: 100px;
+			font-size: 12px;
+		}
+
+		.state2 {
+			color: #0c8ce9;
+		}
+
+		.menubtn,
+		.logoutbtn {
+			background: transparent;
+			cursor: pointer;
+			font-size: 18px;
+			padding: 4px;
+		}
+
+		/* ── Sidebar ── */
+		.sidebar {
+			width: fit-content;
+			height: 100vh;
+		}
+
+		.sidebar .contents-area {
+			display: flex;
+			padding: 0;
+			align-items: flex-start;
+			width: fit-content;
+			height: 100%;
+		}
+
+		.icon-sidebar {
+			height: 100%;
+			width: fit-content;
+			background-color: var(--color-neutral-c50);
+			padding-right: 40px;
+			margin-top: -16px;
+		}
+
+		.sidebar-top-shape {
+			display: block;
+		}
+
+		.sidebar-icomenus {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			row-gap: 8px;
+			padding: 30px 0;
+			border-radius: 0 24px 0 0;
+			width: 56px;
+			height: 100%;
+			background-color: var(--color-blue);
+		}
+
+		.sidebar-icomenu {
+			display: block;
+			width: 36px;
+			height: 36px;
+			cursor: pointer;
+			border-radius: 6px;
+			background-color: transparent;
+			font-size: 0;
+		}
+
+		.sidebar-icomenu.on,
+		.sidebar-icomenu:hover {
+			background-color: rgba(17, 17, 17, .3);
+		}
+
+		.sidemenu-icon {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			height: 100%;
+		}
+
+		.sidemenu-icon span {
+			display: block;
+			width: 18px;
+			height: 2px;
+			background: white;
+			position: relative;
+		}
+
+		.sidemenu-icon span::before,
+		.sidemenu-icon span::after {
+			content: "";
+			position: absolute;
+			width: 18px;
+			height: 2px;
+			background: white;
+		}
+
+		.sidemenu-icon span::before {
+			top: -5px;
+		}
+
+		.sidemenu-icon span::after {
+			top: 5px;
+		}
+
+		.text-sidebar {
+			background-color: var(--color-neutral-c50);
+			height: 100%;
+			width: 0;
+			overflow: hidden;
+			opacity: 0;
+			transition: width .25s ease-in-out, opacity .25s ease-in-out;
+		}
+
+		.text-sidebar.is-open {
+			width: 224px;
+			opacity: 1;
+		}
+
+		.menu-groups {
+			height: 100%;
+			overflow-y: auto;
+			padding: 30px 0 41px;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.menu-group {
+			display: none;
+		}
+
+		.menu-group.on {
+			display: block;
+			padding: 0 10px;
+		}
+
+		.menu-item {
+			margin-bottom: 10px;
+		}
+
+		.menu-link {
+			width: 100%;
+			min-height: 36px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			padding: 0;
+			background-color: transparent;
+			cursor: pointer;
+			text-align: left;
+			border: none;
+		}
+
+		.menu-link.is-active,
+		.menu-link:hover {
+			background-color: var(--color-primary-100);
+			border-radius: 4px;
+		}
+
+		.menu-text {
+			font-size: var(--font-primary);
+			font-weight: 500;
+			color: var(--color-neutral-800);
+			line-height: 24px;
+			padding-left: 8px;
+		}
+
+		.menu-link.sub .menu-text,
+		.menu-link.direct .menu-text {
+			font-weight: 400;
+			color: var(--color-neutral-700);
+		}
+
+		.sidebar-toggle {
+			width: 24px;
+			height: 24px;
+			flex-shrink: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.sidebar-toggle::after {
+			content: "▸";
+			font-size: 10px;
+			color: var(--color-neutral-500);
+			transition: transform .2s;
+		}
+
+		.menu-item.open>.menu-link .sidebar-toggle::after {
+			transform: rotate(90deg);
+		}
+
+		.menu-children {
+			display: none;
+			margin-top: 10px;
+			padding-left: 10px;
+		}
+
+		.menu-item.open>.menu-children {
+			display: block;
+		}
+
+		.menu-link.direct .sidebar-toggle {
+			display: none;
+		}
+
+		/* ── Container ── */
+		.container {
+			background-color: var(--color-white);
+		}
+
+		.container>.contents-area {
+			padding: 0;
+			background-color: var(--color-neutral-c50);
+			align-items: stretch;
+			min-height: calc(100vh - 67px);
+		}
+
+		.container .sidebar {
+			height: auto;
+			min-height: 100%;
+		}
+
+		.maincontents {
+			border-radius: 32px 0 0 0;
+			background-color: var(--color-white);
+			width: 100%;
+			flex-grow: 1;
+		}
+
+		.maincontents>.contents-area {
+			padding: 38px 40px 0 40px;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		/* ── State chips ── */
+		.state-chip {
+			min-width: 60px;
+			height: 24px;
+			text-align: center;
+			padding: 3px 12px;
+			border-radius: 4px;
+			font-size: 12px;
+			font-weight: 500;
+		}
+
+		.chip-green {
+			background-color: #19973c1a;
+			color: #19973c;
+		}
+
+		.chip-blue {
+			background-color: #457ce11a;
+			color: #457ce1;
+		}
+
+		.chip-gray {
+			background-color: var(--color-neutral-200);
+			color: var(--color-neutral-600);
+		}
+
+		.chip-red {
+			background-color: #e249491a;
+			color: #e24949;
+		}
+
+		#wrapper {
+			background: var(--color-white);
+		}
+	</style>
+</head>
+
+<body>
+	<div id="wrapper">
+
+		<!-- ── HEADER ── -->
+		<div class="header" id="head">
+			<div class="contents-area justify-between">
+				<div class="logo-area">
+					<div
+						style="width:34px;height:34px;border-radius:8px;background-color:var(--color-blue);display:flex;align-items:center;justify-content:center;">
+						<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+							<rect x="2" y="2" width="7" height="7" rx="1" fill="white" />
+							<rect x="11" y="2" width="7" height="7" rx="1" fill="white" opacity=".6" />
+							<rect x="2" y="11" width="7" height="7" rx="1" fill="white" opacity=".6" />
+							<rect x="11" y="11" width="7" height="7" rx="1" fill="white" />
+						</svg>
+					</div>
+					<a href="#" class="logo-text">
+						<span class="blue">COMPLY</span>SIGHT<span class="blue h2">Manager</span>
+					</a>
+				</div>
+				<ul class="gnb">
+					<li class="gnb-text">고객행복센터</li>
+					<div class="line"></div>
+					<li class="gnb-text">업무담당자 : <strong>홍길동</strong></li>
+					<li class="login-timeset">
+						<svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+							<circle cx="6" cy="6" r="5" stroke="#666" stroke-width="1.2" />
+							<path d="M6 3v3l2 1.5" stroke="#666" stroke-width="1.2" stroke-linecap="round" />
+						</svg>
+						<span class="text-gray-700">29:45</span>
+						<span class="state2">로그인연장</span>
+					</li>
+					<li><button class="btn menubtn transparent">☰</button></li>
+					<li><button class="btn logoutbtn transparent">⎋</button></li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- ── CONTAINER ── -->
+		<div class="container">
+			<div class="contents-area">
+
+				<!-- ── SIDEBAR ── -->
+				<aside class="sidebar">
+					<div class="contents-area">
+						<div class="icon-sidebar">
+							<svg class="sidebar-top-shape" width="16" height="16" viewBox="0 0 16 16" fill="none">
+								<path d="M0 0V16H16C7.2 16 0 8.8 0 0Z" fill="#005CB9" />
+							</svg>
+							<ul class="sidebar-icomenus">
+								<li>
+									<button class="sidebar-icomenu on" aria-label="메뉴1" onclick="toggleMenu(1)">
+										<div class="sidemenu-icon"><span></span></div>
+									</button>
+								</li>
+								<li>
+									<button class="sidebar-icomenu" aria-label="메뉴2" onclick="toggleMenu(2)">
+										<div class="sidemenu-icon" style="flex-direction:column;gap:3px;">
+											<div style="width:16px;height:2px;background:white;border-radius:1px;">
+											</div>
+											<div style="width:16px;height:2px;background:white;border-radius:1px;">
+											</div>
+											<div
+												style="width:10px;height:2px;background:white;border-radius:1px;align-self:flex-start;margin-left:3px;">
+											</div>
+										</div>
+									</button>
+								</li>
+							</ul>
+						</div>
+						<div class="text-sidebar is-open" id="textSidebar">
+							<div class="menu-groups">
+								<ul class="menu-group on" data-menu="1">
+									<li class="menu-item open">
+										<button class="menu-link" onclick="toggleMenuItem(this)">
+											<span class="menu-text">녹취 관리</span>
+											<span class="sidebar-toggle"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item open">
+												<button class="menu-link sub" onclick="toggleMenuItem(this)">
+													<span class="menu-text">전체 녹취 조회</span>
+													<span class="sidebar-toggle"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<a href="#" class="menu-link direct is-active">
+															<span class="menu-text">상담 녹취 목록</span>
+														</a>
+													</li>
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text">이상 탐지 목록</span>
+														</a>
+													</li>
+												</ul>
+											</li>
+											<li class="menu-item">
+												<button class="menu-link sub" onclick="toggleMenuItem(this)">
+													<span class="menu-text">품질 평가</span>
+													<span class="sidebar-toggle"></span>
+												</button>
+												<ul class="menu-children">
+													<li class="menu-item">
+														<a href="#" class="menu-link direct">
+															<span class="menu-text">평가 현황</span>
+														</a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</li>
+									<li class="menu-item">
+										<button class="menu-link" onclick="toggleMenuItem(this)">
+											<span class="menu-text">통계 & 리포트</span>
+											<span class="sidebar-toggle"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item">
+												<a href="#" class="menu-link direct"><span class="menu-text">일별
+														통계</span></a>
+											</li>
+											<li class="menu-item">
+												<a href="#" class="menu-link direct"><span class="menu-text">월별
+														리포트</span></a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+								<ul class="menu-group" data-menu="2">
+									<li class="menu-item">
+										<button class="menu-link" onclick="toggleMenuItem(this)">
+											<span class="menu-text">시스템 설정</span>
+											<span class="sidebar-toggle"></span>
+										</button>
+										<ul class="menu-children">
+											<li class="menu-item"><a href="#" class="menu-link direct"><span
+														class="menu-text">사용자 관리</span></a></li>
+											<li class="menu-item"><a href="#" class="menu-link direct"><span
+														class="menu-text">권한 설정</span></a></li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</aside>
+
+				<!-- ── MAIN CONTENTS ── -->
+				<section class="maincontents">
+					<div class="contents-area">
+
+						<!-- Breadcrumb & Title -->
+						<div class="title-layout">
+							<h1 class="page-title h1">상담 녹취 목록</h1>
+							<ul class="breadcrumbs">
+								<li class="breadcrumb"><a href="#">홈</a></li>
+								<li class="breadcrumb"><a href="#">녹취 관리</a></li>
+								<li class="breadcrumb"><a href="#">전체 녹취 조회</a></li>
+								<li class="breadcrumb"><a href="#">상담 녹취 목록</a></li>
+							</ul>
+						</div>
+
+						<!-- Section title -->
+						<div class="sec-title">
+							<div class="flex align-end gx-2">
+								<p class="h2 text-gray-900">검색 조건</p>
+							</div>
+						</div>
+
+						<!-- Search Form -->
+						<div class="searchform">
+							<div class="searchgroup">
+								<!-- Row 1 -->
+								<ul class="ifg-area w-full">
+									<li class="flex flex-column gy-2">
+										<p class="label">지점 선택 <span class="text-error">*</span></p>
+										<div class="dropbox dropbox-xlarge" id="dropbox-branch"
+											onclick="toggleDropbox(this)">
+											<p class="selected-text">전체</p>
+											<ul class="dropbox-option">
+												<li onclick="selectOption(this,'dropbox-branch')">
+													<p class="option-text">전체</p>
+												</li>
+												<li onclick="selectOption(this,'dropbox-branch')">
+													<p class="option-text">서울 본점</p>
+												</li>
+												<li onclick="selectOption(this,'dropbox-branch')">
+													<p class="option-text">강남 지점</p>
+												</li>
+												<li onclick="selectOption(this,'dropbox-branch')">
+													<p class="option-text">부산 지점</p>
+												</li>
+											</ul>
+										</div>
+									</li>
+									<li class="flex flex-column gy-2">
+										<p class="label">상담원 검색</p>
+										<div class="searchbox searchbox-xlarge">
+											<input type="text" placeholder="이름 또는 사번 입력">
+											<button class="searchicobtn">
+												<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+													<circle cx="6.5" cy="6.5" r="4.5" stroke="#929292"
+														stroke-width="1.5" />
+													<path d="M10 10l3 3" stroke="#929292" stroke-width="1.5"
+														stroke-linecap="round" />
+												</svg>
+											</button>
+										</div>
+									</li>
+									<li class="flex flex-column gy-2 col">
+										<p class="label">고객 번호</p>
+										<div class="flex gx-3">
+											<input type="text" placeholder="고객번호를 입력하세요">
+										</div>
+									</li>
+								</ul>
+								<!-- Row 2 : date range -->
+								<ul class="ifg-area w-full">
+									<li class="flex flex-column gy-2">
+										<p class="label">녹취 기간</p>
+										<div class="flex gx-3 align-center">
+											<input type="text" value="2025-01-01" style="max-width:140px;">
+											<span class="text-gray-500" style="white-space:nowrap;">~</span>
+											<input type="text" value="2025-12-31" style="max-width:140px;">
+										</div>
+									</li>
+									<li class="flex flex-column gy-2">
+										<p class="label">처리 상태</p>
+										<div class="dropbox dropbox-xlarge" id="dropbox-status"
+											onclick="toggleDropbox(this)">
+											<p class="selected-text">전체</p>
+											<ul class="dropbox-option">
+												<li onclick="selectOption(this,'dropbox-status')">
+													<p class="option-text">전체</p>
+												</li>
+												<li onclick="selectOption(this,'dropbox-status')">
+													<p class="option-text">정상</p>
+												</li>
+												<li onclick="selectOption(this,'dropbox-status')">
+													<p class="option-text">이상 감지</p>
+												</li>
+												<li onclick="selectOption(this,'dropbox-status')">
+													<p class="option-text">검토 중</p>
+												</li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</div>
+							<div class="buttons gx-2" style="justify-content:flex-end;">
+								<button class="btn searchbtn">검색</button>
+								<button class="btn refreshicobtn outline-info br-1" title="초기화">
+									<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+										<path d="M2 8a6 6 0 1 0 1-3.46" stroke="#457ce1" stroke-width="1.5"
+											stroke-linecap="round" />
+										<path d="M2 3v3h3" stroke="#457ce1" stroke-width="1.5" stroke-linecap="round"
+											stroke-linejoin="round" />
+									</svg>
+								</button>
+							</div>
+						</div>
+
+						<!-- Results Section -->
+						<div class="sec-title no-bottomline" style="padding-top:24px;">
+							<div class="flex align-end gx-2">
+								<p class="h2 text-gray-900">조회 결과</p>
+								<p class="caption text-gray-600">총 1,284건</p>
+								<p class="info-desc caption text-gray-700">행 더블클릭으로 상세 조회</p>
+							</div>
+							<div class="buttons align-end gx-1">
+								<button class="btn hfix-medium br-1 body1 btn-px-medium whitebg">엑셀 다운로드</button>
+								<button class="btn hfix-medium br-1 body1 btn-px-medium secondarybg-500 white">일괄
+									처리</button>
+							</div>
+						</div>
+
+						<!-- Table -->
+						<table class="table mb-2">
+							<colgroup>
+								<col width="4%">
+								<col width="5%">
+								<col width="4%">
+								<col width="5%">
+								<col width="5%">
+								<col width="*">
+								<col width="7%">
+								<col width="8%">
+								<col width="9%">
+								<col width="6%">
+								<col width="7%">
+								<col width="10%">
+								<col width="7%">
+							</colgroup>
+							<thead>
+								<tr>
+									<th class="p-small">
+										<div class="center-item"><label><input class="chk-input" type="checkbox"><span
+													class="chk-txt box"></span></label></div>
+									</th>
+									<th class="p-small">듣기</th>
+									<th class="p-small">No</th>
+									<th class="p-small">화면</th>
+									<th class="p-small">메모</th>
+									<th class="p-small">녹취일자</th>
+									<th class="p-small">통화시간</th>
+									<th class="p-small">상담원명</th>
+									<th class="p-small">전화번호</th>
+									<th class="p-small">지점</th>
+									<th class="p-small">고객명</th>
+									<th class="p-small">고객번호</th>
+									<th class="p-small">상태</th>
+								</tr>
+							</thead>
+							<tbody>
+								<!-- 10 sample rows -->
+								<tr ondblclick="alert('상세 조회')">
+									<td class="p-small">
+										<div class="center-item"><label><input class="chk-input" type="checkbox"><span
+													class="chk-txt box"></span></label></div>
+									</td>
+									<td class="p-small"><button class="btn icon-large greenbg"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<polygon points="3,1 13,7 3,13" fill="white" />
+											</svg></button></td>
+									<td class="p-small">1</td>
+									<td class="p-small"><button class="btn icon-large bg-state8"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<rect x="1" y="1" width="12" height="12" rx="2" stroke="white"
+													stroke-width="1.5" />
+												<path d="M5 5h4M5 9h4" stroke="white" stroke-width="1.2"
+													stroke-linecap="round" />
+											</svg></button></td>
+									<td class="p-small"><button class="btn icon-large greenbg-10"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<path d="M2 10V12H4L10 6l-2-2L2 10Z" stroke="#19973c" stroke-width="1.2"
+													stroke-linejoin="round" />
+											</svg></button></td>
+									<td class="p-small">2025-03-07 09:14</td>
+									<td class="p-small">04:32</td>
+									<td class="p-small">김수진</td>
+									<td class="p-small">010-1234-5678</td>
+									<td class="p-small">강남</td>
+									<td class="p-small">이철수</td>
+									<td class="p-small">CU2025001</td>
+									<td class="p-small"><span class="state-chip chip-green">정상</span></td>
+								</tr>
+								<tr ondblclick="alert('상세 조회')">
+									<td class="p-small">
+										<div class="center-item"><label><input class="chk-input" type="checkbox"><span
+													class="chk-txt box"></span></label></div>
+									</td>
+									<td class="p-small"><button class="btn icon-large greenbg"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<polygon points="3,1 13,7 3,13" fill="white" />
+											</svg></button></td>
+									<td class="p-small">2</td>
+									<td class="p-small"><button class="btn icon-large bg-state8"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<rect x="1" y="1" width="12" height="12" rx="2" stroke="white"
+													stroke-width="1.5" />
+												<path d="M5 5h4M5 9h4" stroke="white" stroke-width="1.2"
+													stroke-linecap="round" />
+											</svg></button></td>
+									<td class="p-small"><button class="btn icon-large greenbg-10"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<path d="M2 10V12H4L10 6l-2-2L2 10Z" stroke="#19973c" stroke-width="1.2"
+													stroke-linejoin="round" />
+											</svg></button></td>
+									<td class="p-small">2025-03-07 10:02</td>
+									<td class="p-small">07:15</td>
+									<td class="p-small">박민준</td>
+									<td class="p-small">010-9876-5432</td>
+									<td class="p-small">서울</td>
+									<td class="p-small">최유나</td>
+									<td class="p-small">CU2025002</td>
+									<td class="p-small"><span class="state-chip chip-red">이상감지</span></td>
+								</tr>
+								<tr ondblclick="alert('상세 조회')">
+									<td class="p-small">
+										<div class="center-item"><label><input class="chk-input" type="checkbox"><span
+													class="chk-txt box"></span></label></div>
+									</td>
+									<td class="p-small"><button class="btn icon-large greenbg"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<polygon points="3,1 13,7 3,13" fill="white" />
+											</svg></button></td>
+									<td class="p-small">3</td>
+									<td class="p-small"><button class="btn icon-large bg-state8"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<rect x="1" y="1" width="12" height="12" rx="2" stroke="white"
+													stroke-width="1.5" />
+												<path d="M5 5h4M5 9h4" stroke="white" stroke-width="1.2"
+													stroke-linecap="round" />
+											</svg></button></td>
+									<td class="p-small"><button class="btn icon-large greenbg-10"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<path d="M2 10V12H4L10 6l-2-2L2 10Z" stroke="#19973c" stroke-width="1.2"
+													stroke-linejoin="round" />
+											</svg></button></td>
+									<td class="p-small">2025-03-07 11:33</td>
+									<td class="p-small">02:48</td>
+									<td class="p-small">이지영</td>
+									<td class="p-small">010-5555-1234</td>
+									<td class="p-small">부산</td>
+									<td class="p-small">홍길동</td>
+									<td class="p-small">CU2025003</td>
+									<td class="p-small"><span class="state-chip chip-blue">검토중</span></td>
+								</tr>
+								<tr ondblclick="alert('상세 조회')">
+									<td class="p-small">
+										<div class="center-item"><label><input class="chk-input" type="checkbox"><span
+													class="chk-txt box"></span></label></div>
+									</td>
+									<td class="p-small"><button class="btn icon-large greenbg"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<polygon points="3,1 13,7 3,13" fill="white" />
+											</svg></button></td>
+									<td class="p-small">4</td>
+									<td class="p-small"><button class="btn icon-large bg-state8"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<rect x="1" y="1" width="12" height="12" rx="2" stroke="white"
+													stroke-width="1.5" />
+												<path d="M5 5h4M5 9h4" stroke="white" stroke-width="1.2"
+													stroke-linecap="round" />
+											</svg></button></td>
+									<td class="p-small"><button class="btn icon-large greenbg-10"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<path d="M2 10V12H4L10 6l-2-2L2 10Z" stroke="#19973c" stroke-width="1.2"
+													stroke-linejoin="round" />
+											</svg></button></td>
+									<td class="p-small">2025-03-07 13:05</td>
+									<td class="p-small">09:01</td>
+									<td class="p-small">정태훈</td>
+									<td class="p-small">010-2222-8888</td>
+									<td class="p-small">강남</td>
+									<td class="p-small">박서연</td>
+									<td class="p-small">CU2025004</td>
+									<td class="p-small"><span class="state-chip chip-green">정상</span></td>
+								</tr>
+								<tr ondblclick="alert('상세 조회')">
+									<td class="p-small">
+										<div class="center-item"><label><input class="chk-input" type="checkbox"><span
+													class="chk-txt box"></span></label></div>
+									</td>
+									<td class="p-small"><button class="btn icon-large greenbg"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<polygon points="3,1 13,7 3,13" fill="white" />
+											</svg></button></td>
+									<td class="p-small">5</td>
+									<td class="p-small"><button class="btn icon-large bg-state8"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<rect x="1" y="1" width="12" height="12" rx="2" stroke="white"
+													stroke-width="1.5" />
+												<path d="M5 5h4M5 9h4" stroke="white" stroke-width="1.2"
+													stroke-linecap="round" />
+											</svg></button></td>
+									<td class="p-small"><button class="btn icon-large greenbg-10"><svg width="14"
+												height="14" viewBox="0 0 14 14" fill="none">
+												<path d="M2 10V12H4L10 6l-2-2L2 10Z" stroke="#19973c" stroke-width="1.2"
+													stroke-linejoin="round" />
+											</svg></button></td>
+									<td class="p-small">2025-03-07 14:22</td>
+									<td class="p-small">05:59</td>
+									<td class="p-small">오하은</td>
+									<td class="p-small">010-7777-3210</td>
+									<td class="p-small">부산</td>
+									<td class="p-small">강민호</td>
+									<td class="p-small">CU2025005</td>
+									<td class="p-small"><span class="state-chip chip-gray">보류</span></td>
+								</tr>
+							</tbody>
+						</table>
+
+						<!-- Pagination -->
+						<div class="pagination-area">
+							<div class="dropbox open-up" id="dropbox-pagesize" onclick="toggleDropbox(this)"
+								style="min-width:100px;max-width:120px;">
+								<p class="selected-text active">50개씩</p>
+								<ul class="dropbox-option">
+									<li onclick="selectOption(this,'dropbox-pagesize')">
+										<p class="option-text">10개씩</p>
+									</li>
+									<li onclick="selectOption(this,'dropbox-pagesize')">
+										<p class="option-text">50개씩</p>
+									</li>
+									<li onclick="selectOption(this,'dropbox-pagesize')">
+										<p class="option-text">100개씩</p>
+									</li>
+								</ul>
+							</div>
+							<ul class="pagination">
+								<li class="pagearrows">
+									<button class="btn transparent pagearrow"><span
+											class="pico pico-prev pico-first"></span></button>
+									<button class="btn transparent pagearrow"><span
+											class="pico pico-prev"></span></button>
+								</li>
+								<li class="pagenums">
+									<button class="btn pagenum">1</button>
+									<button class="btn pagenum active">2</button>
+									<button class="btn pagenum">3</button>
+									<button class="btn pagenum">4</button>
+									<button class="btn pagenum">5</button>
+								</li>
+								<li class="pagearrows">
+									<button class="btn transparent pagearrow"><span
+											class="pico pico-next"></span></button>
+									<button class="btn transparent pagearrow"><span
+											class="pico pico-next pico-last"></span></button>
+								</li>
+							</ul>
+						</div>
+
+					</div><!-- /contents-area -->
+				</section>
+
+			</div>
+		</div>
+
+	</div>
+	<script>
+$(document).ready(function () {
+    // *****************************************************
+    // 사이드바
+    // *****************************************************
+    const $sidebar = $(".sidebar");
+
+    $sidebar.each(function () {
+        const $root = $(this);
+        const $iconMenu = $root.find(".sidebar-icomenu");
+        const $textSidebar = $root.find(".text-sidebar");
+        const $menuGroups = $root.find(".menu-group");
+
+        function closeBranch($item) {
+            const $branch = $item.add($item.find(".menu-item"));
+            $branch.removeClass("open");
+            $branch.children(".menu-link").attr("aria-expanded", "false").removeClass("is-active");
+        }
+
+        function openItem($item) {
+            const $children = $item.children(".menu-children");
+            if (!$children.children(".menu-item").length) return;
+
+            $item.addClass("open");
+            $item.children(".menu-link").attr("aria-expanded", "true");
+        }
+
+        function resetTree() {
+            $menuGroups.removeClass("on");
+            $root.find(".menu-item.open").each(function () {
+                closeBranch($(this));
+            });
+            $root.find(".menu-link").removeClass("is-active");
+        }
+
+        $iconMenu.on("click", function () {
+            const $current = $(this);
+            const targetGroup = $current.data("menu");
+            const isActive = $current.hasClass("on");
+
+            $iconMenu.removeClass("on");
+            resetTree();
+
+            if (isActive) {
+                $textSidebar.removeClass("is-open");
+                $current.closest(".icon-sidebar").css("padding-right", "40px");
+                return;
+            }
+
+            $current.addClass("on");
+            $textSidebar.addClass("is-open");
+            $current.closest(".icon-sidebar").css("padding-right", "0");
+            $menuGroups.filter('[data-menu="' + targetGroup + '"]').addClass("on");
+        });
+
+        $root.on("click", ".menu-link", function (event) {
+            const $link = $(this);
+            const $item = $link.closest(".menu-item");
+            const $children = $item.children(".menu-children");
+            const $group = $item.closest(".menu-group");
+            const hasChildren = $children.children(".menu-item").length > 0;
+
+            if (!hasChildren) {
+                $group.find(".menu-link").removeClass("is-active");
+                $link.addClass("is-active");
+                return;
+            }
+
+            event.preventDefault();
+
+            const isOpen = $item.hasClass("open");
+
+            $group.find(".menu-link").removeClass("is-active");
+            $item.siblings(".menu-item.open").each(function () {
+                closeBranch($(this));
+            });
+            $children.find(".menu-item.open").each(function () {
+                closeBranch($(this));
+            });
+
+            if (isOpen) {
+                closeBranch($item);
+                return;
+            }
+
+            openItem($item);
+        });
+    });
+    // *****************************************************
+    // 드롭박스 컴포넌트
+    // *****************************************************
+    function isDisabled(el) {
+        return el.classList.contains("disabled") || el.classList.contains("readonly") || el.closest(".dropbox")?.classList.contains("disabled") || el.closest(".dropbox")?.classList.contains("readonly");
+    }
+
+    function initDropbox(root) {
+        const dropboxes = root.querySelectorAll('[data-component="dropbox"]');
+        if (!dropboxes.length) return;
+
+        const closeOthers = (current) => {
+            dropboxes.forEach((box) => {
+                if (box === current) return;
+                box.classList.remove("active", "open-up");
+                box.querySelector(".dropbox-option")?.classList.remove("active");
+            });
+        };
+        const setOpenDirection = (dropbox, option) => {
+            if (!dropbox.closest(".pagination-area")) {
+                dropbox.classList.remove("open-up");
+                return;
+            }
+
+            const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+            const dropboxRect = dropbox.getBoundingClientRect();
+
+            const wasActive = option.classList.contains("active");
+            if (!wasActive) {
+                option.style.visibility = "hidden";
+                option.style.display = "block";
+            }
+
+            const optionHeight = option.getBoundingClientRect().height;
+
+            if (!wasActive) {
+                option.style.removeProperty("display");
+                option.style.removeProperty("visibility");
+            }
+
+            const gap = 8;
+            const spaceBelow = viewportHeight - dropboxRect.bottom - gap;
+            const spaceAbove = dropboxRect.top - gap;
+            const shouldOpenUp = spaceBelow < optionHeight && spaceAbove > spaceBelow;
+
+            dropbox.classList.toggle("open-up", shouldOpenUp);
+        };
+        dropboxes.forEach((dropbox) => {
+            // 중복 바인딩 방지
+            if (dropbox.dataset.dropboxInitialized === "true") return;
+            dropbox.dataset.dropboxInitialized = "true";
+
+            const option = dropbox.querySelector(".dropbox-option");
+            const text = dropbox.querySelector(".selected-text");
+            if (!option || !text) return;
+
+            const isMulti = dropbox.classList.contains("dropbox-multi");
+            const placeholder = text.innerText.trim();
+
+            // 열기/닫기
+            dropbox.addEventListener("click", (e) => {
+                if (isDisabled(dropbox)) return;
+                e.stopPropagation();
+
+                const willOpen = !dropbox.classList.contains("active");
+
+                closeOthers(dropbox); // 다른 드롭박스 닫기
+                if (willOpen) setOpenDirection(dropbox, option);
+
+                dropbox.classList.toggle("active");
+                option.classList.toggle("active");
+
+                if (!dropbox.classList.contains("active")) {
+                    dropbox.classList.remove("open-up");
+                }
+            });
+
+            // 옵션 클릭
+            option.querySelectorAll("li").forEach((li) => {
+                li.addEventListener("click", (e) => {
+                    if (isDisabled(dropbox)) return;
+                    e.stopPropagation();
+
+                    if (isMulti) {
+                        // ===== 다중 =====
+                        li.classList.toggle("selected");
+
+                        const selectedLabels = Array.from(option.querySelectorAll("li.selected")).map((el) => el.innerText.trim());
+
+                        if (selectedLabels.length) {
+                            text.innerText = selectedLabels.join(", ");
+                            dropbox.classList.add("has-value");
+                        } else {
+                            text.innerText = placeholder;
+                            dropbox.classList.remove("has-value");
+                        }
+                    } else {
+                        // ===== 단일 =====
+                        text.innerText = li.innerText.trim();
+                        option.querySelectorAll("li").forEach((el) => el.classList.remove("selected"));
+                        li.classList.add("selected");
+
+                        dropbox.classList.add("has-value");
+                        dropbox.classList.remove("active", "open-up");
+                        option.classList.remove("active");
+                    }
+                });
+            });
+        });
+        // 바깥 클릭 시 닫기
+        if (document.documentElement.dataset.dropboxOutsideBound !== "true") {
+            document.documentElement.dataset.dropboxOutsideBound = "true";
+            document.addEventListener("click", (e) => {
+                if (e.target.closest(".dropbox")) return;
+                document.querySelectorAll('[data-component="dropbox"].active').forEach((el) => el.classList.remove("active", "open-up"));
+                document.querySelectorAll(".dropbox-option.active").forEach((el) => el.classList.remove("active"));
+            });
+        }
+    }
+    initDropbox(document);
+    // *****************************************************
+    // search 포커스 효과 및 검색결과 예시
+    // *****************************************************
+
+    // 1. search 포커스
+    const searchInputs = document.querySelectorAll(".searchbox input");
+
+    searchInputs.forEach((input) => {
+        const box = input.closest(".searchbox");
+        if (!box) return;
+
+        const syncState = () => {
+            const isDisabled = input.disabled || box.classList.contains("disabled");
+            const isReadonly = input.readOnly || box.classList.contains("readonly");
+
+            input.disabled = isDisabled;
+            input.readOnly = isReadonly;
+
+            box.classList.toggle("disabled", isDisabled);
+            box.classList.toggle("readonly", isReadonly);
+        };
+
+        syncState();
+
+        input.addEventListener("focus", () => {
+            if (input.disabled || input.readOnly) return;
+            box.classList.add("active");
+        });
+
+        input.addEventListener("blur", () => {
+            box.classList.remove("active", "open-up");
+        });
+    });
+
+    const searchBtns = document.querySelectorAll(".searchicobtn");
+    const resultTxts = document.querySelectorAll(".resultTxt");
+
+    searchBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const box = btn.closest(".searchbox");
+            const input = box ? box.querySelector("input") : null;
+            if (!input || input.disabled || input.readOnly) return;
+
+            box.classList.add("active");
+        });
+    });
+
+    // *****************************************************
+    // textarea 글자 수 제한
+    // *****************************************************
+
+    $(".textcol").each(function () {
+        const $textarea = $(this);
+        const $count = $textarea.next(".count");
+        if (!$count.length) return;
+
+        const update = function () {
+            $count.text("(" + $textarea.val().length + " / 999)");
+        };
+
+        $textarea.on("input", update);
+        update();
+    });
+
+    // *****************************************************
+    // 파일업로드
+    // *****************************************************
+    const fileBoxes = document.querySelectorAll(".filebox");
+
+    fileBoxes.forEach((box) => {
+        const btnUpload = box.querySelector('input[type="file"]');
+        const label = box.querySelector(".upload-label");
+        const fileText = box.querySelector(".upload-input");
+        if (!btnUpload) return;
+
+        box.addEventListener("click", (event) => {
+            if (event.target === btnUpload) return;
+            if (label && label.contains(event.target)) return;
+            btnUpload.click();
+        });
+
+        btnUpload.addEventListener("change", () => {
+            const fileName = btnUpload.files[0]?.name || "";
+            if (fileText) fileText.textContent = fileName;
+        });
+    });
+
+    // *****************************************************
+    // 테이블 체크박스 전체 선택 + 행 클릭 선택
+    // *****************************************************
+    $(document).on("change", ".table thead .chk-input", function () {
+        const $headCheckbox = $(this);
+        const $table = $headCheckbox.closest(".table");
+        const isChecked = $headCheckbox.prop("checked");
+
+        const $bodyCheckboxes = $table.find("tbody .chk-input").filter(":not(:disabled)");
+        $bodyCheckboxes.prop("checked", isChecked);
+        $headCheckbox.prop("indeterminate", false);
+    });
+
+    $(document).on("change", ".table tbody .chk-input", function () {
+        const $bodyCheckbox = $(this);
+        const $table = $bodyCheckbox.closest(".table");
+        const $headCheckbox = $table.find("thead .chk-input").first();
+        if (!$headCheckbox.length) return;
+
+        const $bodyCheckboxes = $table.find("tbody .chk-input").filter(":not(:disabled)");
+        const total = $bodyCheckboxes.length;
+        const checked = $bodyCheckboxes.filter(":checked").length;
+
+        $headCheckbox.prop("checked", total > 0 && checked === total);
+        $headCheckbox.prop("indeterminate", checked > 0 && checked < total);
+    });
+
+    $(document).on("click", ".table tbody tr", function (event) {
+        const $target = $(event.target);
+        if ($target.closest("a, button, input, select, textarea, label").length) return;
+
+        const $row = $(this);
+        if ($row.is(".disabled, .zero, .nonebg")) return;
+
+        const $checkbox = $row.find(".chk-input").filter(":not(:disabled)").first();
+        if (!$checkbox.length) return;
+
+        $checkbox.prop("checked", !$checkbox.prop("checked")).trigger("change");
+    });
+
+    // *****************************************************
+    // 페이지네이션 active 관리
+    // *****************************************************
+    const paginations = document.querySelectorAll(".pagination");
+    paginations.forEach((pagination) => {
+        if (pagination.dataset.paginationInitialized === "true") return;
+        pagination.dataset.paginationInitialized = "true";
+
+        pagination.addEventListener("click", (event) => {
+            const pageButton = event.target.closest(".pagenum");
+            if (pageButton && pagination.contains(pageButton)) {
+                pagination.querySelectorAll(".pagenum.active").forEach((btn) => btn.classList.remove("active"));
+                pagination.querySelectorAll(".firstpageico.active, .previco.active, .nextico.active, .lastpageico.active").forEach((el) => el.classList.remove("active"));
+                pageButton.classList.add("active");
+                return;
+            }
+
+            const arrow = event.target.closest(".pagearrow");
+            if (!arrow || !pagination.contains(arrow)) return;
+
+            const icon = arrow.querySelector(".firstpageico, .previco, .nextico, .lastpageico");
+            if (!icon) return;
+
+            const pageButtons = Array.from(pagination.querySelectorAll(".pagenum"));
+            if (!pageButtons.length) return;
+
+            let currentIndex = pageButtons.findIndex((btn) => btn.classList.contains("active"));
+            if (currentIndex === -1) currentIndex = 0;
+
+            let nextIndex = currentIndex;
+            if (icon.classList.contains("firstpageico")) {
+                nextIndex = 0;
+            } else if (icon.classList.contains("lastpageico")) {
+                nextIndex = pageButtons.length - 1;
+            } else if (icon.classList.contains("previco")) {
+                nextIndex = Math.max(0, currentIndex - 1);
+            } else if (icon.classList.contains("nextico")) {
+                nextIndex = Math.min(pageButtons.length - 1, currentIndex + 1);
+            }
+
+            pagination.querySelectorAll(".pagenum.active").forEach((btn) => btn.classList.remove("active"));
+            pagination.querySelectorAll(".firstpageico.active, .previco.active, .nextico.active, .lastpageico.active").forEach((el) => el.classList.remove("active"));
+            pageButtons[nextIndex].classList.add("active");
+        });
+    });
+
+    // *****************************************************
+    // 오른쪽 팝업 패널 열기
+    // *****************************************************
+    $(".btn.rightpanel").on("click", function () {
+        const targetSelector = $(this).data("target");
+        const $targetPop = targetSelector ? $(targetSelector) : $(".layerPop.right").first();
+        if (!$targetPop.length) return;
+        $targetPop.css("display", "flex");
+        queueSyncPanelContentsScrollState();
+    });
+    //팝업 닫기
+    $(document).on("click", ".layerPop .popBg", function () {
+        $(this).closest(".layerPop").css("display", "none");
+    });
+    // *****************************************************
+    // tab 기능
+    // *****************************************************
+    const $tabButtons = $(".tab-btn");
+    const $tabPanels = $(".tab-panel");
+
+    $tabButtons.on("click", function () {
+        const $button = $(this);
+        const targetSelector = $button.attr("data-tab-target");
+
+        $tabButtons.removeClass("is-active").attr("aria-selected", "false");
+        $button.addClass("is-active").attr("aria-selected", "true");
+
+        $tabPanels.removeClass("is-active");
+        $(targetSelector).addClass("is-active");
+        queueSyncPanelContentsScrollState();
+    });
+    // *****************************************************
+    // 스크롤 기능
+    // *****************************************************
+    let panelContentsArea = $(".panel-contentswrap");
+    let panelContents = $(".panel-contents");
+
+    function syncPanelContentsScrollState() {
+        panelContentsArea = $(".panel-contentswrap");
+        panelContents = $(".panel-contents");
+
+        panelContentsArea.each(function () {
+            const $area = $(this);
+            const $contents = $area.children(".panel-contents").first();
+            if (!$contents.length || !$contents.is(":visible")) {
+                $area.removeClass("has-scroll");
+                $contents.removeClass("has-scroll");
+                return;
+            }
+
+            const el = $contents.get(0);
+            const hasScroll = el.scrollHeight > el.clientHeight + 1;
+            $area.toggleClass("has-scroll", hasScroll);
+            $contents.toggleClass("has-scroll", hasScroll);
+        });
+    }
+
+    function queueSyncPanelContentsScrollState() {
+        requestAnimationFrame(function () {
+            syncPanelContentsScrollState();
+            setTimeout(syncPanelContentsScrollState, 40);
+        });
+    }
+
+    syncPanelContentsScrollState();
+    $(window).on("resize", queueSyncPanelContentsScrollState);
+
+    // *****************************************************
+    // datepicker 커스텀
+    // *****************************************************
+
+    // datepicker 기본 설정/정렬/에러 동기화
+    function getDatePickerOpts($el) {
+        const format = $el.data("format") || $el.closest("[data-format]").data("format") || "yyyy-mm-dd";
+        const opts = { language: "ko", autoClose: true, dateFormat: format, position: "bottom center" };
+
+        if (format === "yyyy-mm") {
+            opts.view = "months";
+            opts.minView = "months";
+        } else if (format === "yyyy") {
+            opts.view = "years";
+            opts.minView = "years";
+        }
+        return opts;
+    }
+
+    function alignDatePickerToForm(datepicker, side) {
+        const $form = $(datepicker.el).closest(".datepicker-form");
+        if (!$form.length) return;
+
+        const formOffset = $form.offset();
+        const pickerWidth = datepicker.$datepicker.outerWidth();
+        const left = side === "right" ? formOffset.left + $form.outerWidth() - pickerWidth : formOffset.left;
+
+        datepicker.$datepicker.css({ left });
+    }
+
+    function syncDatePickerError(datepicker) {
+        const hasError = $(datepicker.el).closest(".datepicker-form").hasClass("outline-error");
+        datepicker.$datepicker.toggleClass("outline-error", hasError);
+    }
+    function setPickerFormActive(datepicker, isActive) {
+        const $form = $(datepicker.el).closest(".datepicker-form");
+        if (!$form.length) return;
+        if (isActive) {
+            $(".datepicker-form.active").not($form).removeClass("active");
+            $form.addClass("active");
+            return;
+        }
+        $form.removeClass("active");
+    }
+
+    // datepicker 범위/단일 초기화
+    const $rangePic = $(".rangepicker").not(".rangeTimepicker");
+    $rangePic.each(function () {
+        const $wrap = $(this);
+        const opts = getDatePickerOpts($wrap);
+
+        const $start = $wrap.find(".range-start").not(".timepicker").not("[data-time-ui]");
+        const $end = $wrap.find(".range-end").not(".timepicker").not("[data-time-ui]");
+        if (!$start.length || !$end.length) return;
+
+        $start.datepicker({
+            ...opts,
+            position: "bottom left",
+            onShow: function (datepicker) {
+                syncDatePickerError(datepicker);
+                alignDatePickerToForm(datepicker, "left");
+                setPickerFormActive(datepicker, true);
+            },
+            onHide: function (datepicker) {
+                setPickerFormActive(datepicker, false);
+            },
+            onSelect: function (_formattedDate, date) {
+                const selectedDate = Array.isArray(date) ? date[0] : date;
+                if (!selectedDate) return;
+                $end.data("datepicker").update({ minDate: selectedDate });
+                syncMixedRangeTime($wrap);
+            },
+        });
+
+        $end.datepicker({
+            ...opts,
+            position: "bottom right",
+            onShow: function (datepicker) {
+                syncDatePickerError(datepicker);
+                alignDatePickerToForm(datepicker, "right");
+                setPickerFormActive(datepicker, true);
+            },
+            onHide: function (datepicker) {
+                setPickerFormActive(datepicker, false);
+            },
+            onSelect: function (_formattedDate, date) {
+                const selectedDate = Array.isArray(date) ? date[0] : date;
+                if (!selectedDate) return;
+                $start.data("datepicker").update({ maxDate: selectedDate });
+                syncMixedRangeTime($wrap);
+            },
+        });
+        const isActive = $wrap.hasClass("active") || $start.hasClass("active");
+        if (isActive) {
+            const dp = $start.data("datepicker");
+            if (dp) dp.show();
+        }
+    });
+
+    const $single = $(".singlepicker");
+    $single.each(function () {
+        const $el = $(this);
+        $el.datepicker({
+            ...getDatePickerOpts($el),
+            onShow: function (datepicker) {
+                syncDatePickerError(datepicker);
+                setPickerFormActive(datepicker, true);
+            },
+            onHide: function (datepicker) {
+                setPickerFormActive(datepicker, false);
+            },
+        });
+        if ($el.hasClass("active")) {
+            const dp = $el.data("datepicker");
+            if (dp) dp.show();
+        }
+    });
+
+    const pickerSelector = ".rangepicker:not(.rangeTimepicker) .range-start:not(.timepicker):not([data-time-ui]), .rangepicker:not(.rangeTimepicker) .range-end:not(.timepicker):not([data-time-ui]), .singlepicker";
+    function getDatePickerInputFromForm($form) {
+        if (!$form || !$form.length) return $();
+
+        const $direct = $form.find(".singlepicker, .range-start, .range-end").not(".timepicker").not("[data-time-ui]").first();
+        if ($direct.length) return $direct;
+
+        const $rangeWrap = $form.closest(".rangepicker:not(.rangeTimepicker)");
+        if (!$rangeWrap.length) return $();
+        return $rangeWrap.find(".range-start, .range-end").not(".timepicker").not("[data-time-ui]").first();
+    }
+    const hideAllPickers = (exceptEl) => {
+        $(pickerSelector).each(function () {
+            if (exceptEl && this === exceptEl) return;
+            const dp = $(this).data("datepicker");
+            if (dp) {
+                dp.hide();
+                $(this).closest(".datepicker-form").removeClass("active");
+            }
+        });
+    };
+
+    // datepicker 닫힘/버튼 처리
+    $(document)
+        .off("mousedown.datepicker-close")
+        .on("mousedown.datepicker-close", (event) => {
+            const $target = $(event.target);
+            if ($target.closest(".datepicker").length) return;
+
+            const $form = $target.closest(".datepicker-form");
+            if ($form.length) {
+                const $input = getDatePickerInputFromForm($form);
+                if ($input.length) {
+                    hideAllPickers($input.get(0));
+                    const dp = $input.data("datepicker");
+                    if (dp && !$input.is(":focus")) {
+                        dp.show();
+                    }
+                } else {
+                    hideAllPickers();
+                }
+                return;
+            }
+
+            hideAllPickers();
+        });
+
+    $(document)
+        .off("click.datepicker-button")
+        .on("click.datepicker-button", ".calicobtn", (event) => {
+            event.preventDefault();
+            const $form = $(event.currentTarget).closest(".datepicker-form");
+            const $input = getDatePickerInputFromForm($form);
+            if (!$input.length) return;
+
+            hideAllPickers($input.get(0));
+            const dp = $input.data("datepicker");
+            if (dp) {
+                dp.show();
+                setPickerFormActive(dp, true);
+                $input.trigger("focus");
+            }
+        });
+    // *****************************************************
+    // timepicker 커스텀
+    // *****************************************************
+
+    // timepicker 포맷/옵션
+    function normalizeTimeFormat(rawFormat) {
+        if (!rawFormat) return "hh:ii";
+
+        let normalized = String(rawFormat).trim().toLowerCase();
+        normalized = normalized.replace(/mm/g, "ii");
+        normalized = normalized.replace(/[:\-]?ss/g, "");
+        normalized = normalized.replace(/[-:]{2,}/g, (match) => match.slice(0, 1));
+        normalized = normalized.replace(/[-:]$/, "");
+
+        return normalized || "hh:ii";
+    }
+
+    function getTimePickerOpts($el) {
+        const rawFormat = $el.data("format") || $el.closest("[data-format]").data("format") || "hh:ii";
+        const format = normalizeTimeFormat(rawFormat);
+        const opts = {
+            language: "ko",
+            autoClose: true,
+            timepicker: true,
+            onlyTimepicker: true,
+            timeFormat: format,
+            position: "bottom center",
+            hoursStep: 1,
+            minutesStep: 10,
+            minMinutes: 0,
+            maxMinutes: 50,
+        };
+
+        if (/ii/.test(format)) {
+            opts.view = "minutes";
+            opts.minView = "minutes";
+        } else if (/hh/.test(format)) {
+            opts.view = "hours";
+            opts.minView = "hours";
+        }
+        return opts;
+    }
+
+    // timepicker 스피너/선택 처리
+    function wantsTimeSpinner($el) {
+        if ($el.data("timeUi") === "spinner") return true;
+        const $wrap = $el.closest("[data-time-ui]");
+        return $wrap.length && $wrap.data("timeUi") === "spinner";
+    }
+
+    function initTimeSpinner(datepicker, $el) {
+        if (!datepicker || !datepicker.timepicker) return;
+        if (!wantsTimeSpinner($el)) return;
+
+        const $dp = datepicker.$datepicker;
+        if (!$dp || !$dp.length) return;
+        if ($dp.data("timeSpinnerInit")) return;
+
+        const $current = $dp.find(".datepicker--time-current");
+        const $hours = $current.find(".datepicker--time-current-hours");
+        const $minutes = $current.find(".datepicker--time-current-minutes");
+        if (!$current.length || !$hours.length || !$minutes.length) return;
+
+        $dp.data("timeSpinnerInit", true);
+        $dp.data("datepicker", datepicker);
+        $dp.addClass("-time-spinner-");
+
+        const makeSpinner = (unit, $value) => {
+            if ($value.closest(".datepicker--time-spinner").length) return;
+            const $wrap = $('<div class="datepicker--time-spinner" data-unit="' + unit + '"></div>');
+            const $up = $('<button type="button" class="datepicker--time-spinner-btn -up-" data-unit="' + unit + '" data-dir="up" aria-label="Increase ' + unit + '"></button>');
+            const $down = $('<button type="button" class="datepicker--time-spinner-btn -down-" data-unit="' + unit + '" data-dir="down" aria-label="Decrease ' + unit + '"></button>');
+
+            $value.wrap($wrap);
+            $value.before($up);
+            $value.after($down);
+        };
+
+        makeSpinner("hours", $hours);
+        makeSpinner("minutes", $minutes);
+        $current.addClass("-spinner-");
+    }
+
+    function bindTimeSelection($input) {
+        if (!$input || !$input.length) return;
+        const dp = $input.data("datepicker");
+        if (!dp || !dp.$datepicker || !dp.timepicker) return;
+
+        const $dp = dp.$datepicker;
+        if ($dp.data("timeSelectionBound")) return;
+
+        const $ranges = dp.timepicker.$ranges;
+        if (!$ranges || !$ranges.length) return;
+
+        $dp.data("timeSelectionBound", true);
+        $ranges.on("input.timepicker-selected change.timepicker-selected", function (event) {
+            const name = $(event.target).attr("name");
+            if (!name) return;
+            const $current = $dp.find(".datepicker--time-current");
+            if (!$current.length) return;
+            $current.find(".datepicker--time-current-" + name).addClass("-selected-");
+        });
+    }
+
+    function adjustSpinnerValue(dp, unit, direction) {
+        if (!dp || !dp.timepicker) return;
+        const $range = unit === "hours" ? dp.timepicker.$hours : dp.timepicker.$minutes;
+        if (!$range || !$range.length) return;
+
+        const tp = dp.timepicker;
+        const step = unit === "hours" ? Number(tp.opts.hoursStep) || 1 : Number(tp.opts.minutesStep) || 1;
+        let value = Number(unit === "hours" ? tp.hours : tp.minutes);
+        let min = Number(unit === "hours" ? tp.minHours : tp.minMinutes);
+        let max = Number(unit === "hours" ? tp.maxHours : tp.maxMinutes);
+
+        if (Number.isNaN(value)) value = Number.isNaN(min) ? 0 : min;
+        if (Number.isNaN(min)) min = unit === "hours" ? 0 : 0;
+        if (Number.isNaN(max)) max = unit === "hours" ? 23 : 50;
+
+        let next = 0;
+        if (unit === "minutes") {
+            const remainder = (value - min) % step;
+            if (direction === "up") {
+                next = remainder === 0 ? value + step : value + (step - remainder);
+            } else {
+                next = remainder === 0 ? value - step : value - remainder;
+            }
+
+            const $hours = tp.$hours;
+            if ($hours && $hours.length) {
+                let hoursValue = Number(tp.hours);
+                let hoursMin = Number(tp.minHours);
+                let hoursMax = Number(tp.maxHours);
+                const hoursStep = tp.opts.hoursStep || 1;
+
+                if (Number.isNaN(hoursMin)) hoursMin = 0;
+                if (Number.isNaN(hoursMax)) hoursMax = 23;
+
+                if (next > max) {
+                    if (!Number.isNaN(hoursValue) && hoursValue < hoursMax) {
+                        hoursValue = Math.min(hoursMax, hoursValue + hoursStep);
+                        $hours.val(hoursValue).trigger("input");
+                        next = min;
+                    } else {
+                        hoursValue = hoursMin;
+                        $hours.val(hoursValue).trigger("input");
+                        next = min;
+                    }
+                } else if (next < min) {
+                    if (!Number.isNaN(hoursValue) && hoursValue > hoursMin) {
+                        hoursValue = Math.max(hoursMin, hoursValue - hoursStep);
+                        $hours.val(hoursValue).trigger("input");
+                        next = max;
+                    } else {
+                        hoursValue = hoursMax;
+                        $hours.val(hoursValue).trigger("input");
+                        next = max;
+                    }
+                }
+            }
+        } else {
+            const delta = direction === "up" ? step : -step;
+            next = value + delta;
+        }
+        if (next > max) next = max;
+        if (next < min) next = min;
+        if (next === value) return;
+
+        $range.val(next).trigger("input");
+    }
+
+    // timepicker 정렬/에러/포지션
+    function alignTimePickerToForm(datepicker, side) {
+        const $form = $(datepicker.el).closest(".datepicker-form");
+        if (!$form.length) return;
+
+        const formOffset = $form.offset();
+        const pickerWidth = datepicker.$datepicker.outerWidth();
+        const left = side === "right" ? formOffset.left + $form.outerWidth() - pickerWidth : formOffset.left;
+
+        datepicker.$datepicker.css({ left });
+    }
+
+    function syncTimePickerError(datepicker) {
+        const hasError = $(datepicker.el).closest(".datepicker-form").hasClass("outline-error");
+        datepicker.$datepicker.toggleClass("outline-error", hasError);
+    }
+
+    function getTimePickerSide($el) {
+        const $wrap = $el.closest(".rangepicker");
+        if (!$wrap.length || $wrap.hasClass("rangeTimepicker")) return "";
+        if ($el.hasClass("range-start")) return "left";
+        if ($el.hasClass("range-end")) return "right";
+        return "";
+    }
+
+    // timepicker 범위 초기화
+    const $rangeTimePic = $(".rangeTimepicker");
+    $rangeTimePic.each(function () {
+        const $wrap = $(this);
+        const opts = getTimePickerOpts($wrap);
+
+        const $start = $wrap.find(".range-start");
+        const $end = $wrap.find(".range-end");
+        if (!$start.length || !$end.length) return;
+
+        $start.datepicker({
+            ...opts,
+            position: "bottom left",
+            onShow: function (datepicker) {
+                syncTimePickerError(datepicker);
+                alignTimePickerToForm(datepicker, "left");
+                initTimeSpinner(datepicker, $start);
+                setPickerFormActive(datepicker, true);
+            },
+            onHide: function (datepicker) {
+                setPickerFormActive(datepicker, false);
+            },
+        });
+
+        $end.datepicker({
+            ...opts,
+            position: "bottom right",
+            onShow: function (datepicker) {
+                syncTimePickerError(datepicker);
+                alignTimePickerToForm(datepicker, "right");
+                initTimeSpinner(datepicker, $end);
+                setPickerFormActive(datepicker, true);
+            },
+            onHide: function (datepicker) {
+                setPickerFormActive(datepicker, false);
+            },
+        });
+        bindTimeSelection($start);
+        bindTimeSelection($end);
+        const isActive = $wrap.hasClass("active") || $start.hasClass("active");
+        if (isActive) {
+            const dp = $start.data("datepicker");
+            if (dp) dp.show();
+        }
+    });
+
+    // timepicker 단일 초기화
+    const $time = $(".timepicker, [data-time-ui]").filter(function () {
+        return !$(this).closest(".rangeTimepicker").length;
+    });
+    $time.each(function () {
+        const $el = $(this);
+        const side = getTimePickerSide($el);
+        const timeOpts = getTimePickerOpts($el);
+        if (side) {
+            timeOpts.position = `bottom ${side}`;
+        }
+
+        $el.datepicker({
+            ...timeOpts,
+            onShow: function (datepicker) {
+                syncTimePickerError(datepicker);
+                if (side) {
+                    alignTimePickerToForm(datepicker, side);
+                }
+                initTimeSpinner(datepicker, $el);
+                setPickerFormActive(datepicker, true);
+            },
+            onHide: function (datepicker) {
+                setPickerFormActive(datepicker, false);
+            },
+        });
+        bindTimeSelection($el);
+        if ($el.hasClass("active")) {
+            const dp = $el.data("datepicker");
+            if (dp) dp.show();
+        }
+
+        const $wrap = $el.closest(".rangepicker");
+        if ($wrap.length) {
+            initMixedRangeTimeSync($wrap);
+        }
+    });
+
+    const timeSelector = ".rangeTimepicker .range-start, .rangeTimepicker .range-end, .timepicker, [data-time-ui]";
+    function getTimePickerInputFromForm($form) {
+        if (!$form || !$form.length) return $();
+
+        const $rangeWrap = $form.closest(".rangeTimepicker");
+        if ($rangeWrap.length) {
+            return $form.find(".range-start, .range-end").first();
+        }
+
+        return $form.find(".timepicker, [data-time-ui]").first();
+    }
+    const hideTimePickers = (exceptEl) => {
+        $(timeSelector).each(function () {
+            if (exceptEl && this === exceptEl) return;
+            const dp = $(this).data("datepicker");
+            if (dp) {
+                dp.hide();
+                $(this).closest(".datepicker-form").removeClass("active");
+            }
+        });
+    };
+
+    // timepicker 닫힘/버튼/스피너 처리
+    $(document)
+        .off("mousedown.timepicker-close")
+        .on("mousedown.timepicker-close", (event) => {
+            const $target = $(event.target);
+            if ($target.closest(".datepicker").length) return;
+
+            const $form = $target.closest(".datepicker-form");
+            if ($form.length) {
+                const $input = getTimePickerInputFromForm($form);
+                if ($input.length) {
+                    hideTimePickers($input.get(0));
+                    const dp = $input.data("datepicker");
+                    if (dp && !$input.is(":focus")) {
+                        dp.show();
+                    }
+                } else {
+                    hideTimePickers();
+                }
+                return;
+            }
+
+            hideTimePickers();
+        });
+
+    $(document)
+        .off("click.timepicker-button")
+        .on("click.timepicker-button", ".timeicobtn", (event) => {
+            event.preventDefault();
+            const $form = $(event.currentTarget).closest(".datepicker-form");
+            const $input = getTimePickerInputFromForm($form);
+            if (!$input.length) return;
+
+            hideTimePickers($input.get(0));
+            const dp = $input.data("datepicker");
+            if (dp) {
+                dp.show();
+                setPickerFormActive(dp, true);
+                $input.trigger("focus");
+            }
+        });
+
+    $(document)
+        .off("click.timepicker-spinner")
+        .on("click.timepicker-spinner", ".datepicker.-time-spinner- .datepicker--time-spinner-btn", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const $btn = $(event.currentTarget);
+            const $dp = $btn.closest(".datepicker");
+            const dp = $dp.data("datepicker");
+            if (!dp) return;
+
+            adjustSpinnerValue(dp, $btn.data("unit"), $btn.data("dir"));
+        });
+
+    // *****************************************************
+    // 날짜+시간 혼합
+    // *****************************************************
+
+    function getMixedRangeInputs($wrap) {
+        if (!$wrap || !$wrap.length) return null;
+
+        const $startDate = $wrap.find(".range-start").not(".timepicker").not("[data-time-ui]").first();
+        const $endDate = $wrap.find(".range-end").not(".timepicker").not("[data-time-ui]").first();
+        const $startTime = $wrap.find(".range-start.timepicker").first();
+        const $endTime = $wrap.find(".range-end.timepicker").first();
+
+        if (!$startDate.length || !$endDate.length || !$startTime.length || !$endTime.length) return null;
+
+        return { $startDate, $endDate, $startTime, $endTime };
+    }
+
+    function getPickerDate($input) {
+        if (!$input || !$input.length) return null;
+        const dp = $input.data("datepicker");
+        const selected = dp && dp.selectedDates && dp.selectedDates[0];
+        if (selected instanceof Date && !Number.isNaN(selected.getTime())) return selected;
+
+        const raw = String($input.val() || "").trim();
+        if (!raw) return null;
+
+        const parsed = new Date(raw);
+        if (Number.isNaN(parsed.getTime())) return null;
+        return parsed;
+    }
+
+    function getPickerTime($input) {
+        if (!$input || !$input.length) return null;
+
+        const raw = String($input.val() || "").trim();
+        const match = raw.match(/^(\d{1,2}):(\d{2})/);
+        if (match) {
+            const hours = Number(match[1]);
+            const minutes = Number(match[2]);
+            if (!Number.isNaN(hours) && !Number.isNaN(minutes)) {
+                return { hours, minutes };
+            }
+        }
+
+        const dp = $input.data("datepicker");
+        if (dp && dp.timepicker) {
+            const hours = Number(dp.timepicker.hours);
+            const minutes = Number(dp.timepicker.minutes);
+            if (!Number.isNaN(hours) && !Number.isNaN(minutes)) {
+                return { hours, minutes };
+            }
+        }
+
+        return null;
+    }
+
+    // 혼합: 동일 날짜 판단/시간 반영
+    function isSameDay(left, right) {
+        return left.getFullYear() === right.getFullYear() && left.getMonth() === right.getMonth() && left.getDate() === right.getDate();
+    }
+    function setTimeValue($input, time) {
+        if (!$input || !$input.length) return;
+        const dp = $input.data("datepicker");
+        if (!dp) return;
+
+        const base = dp.lastSelectedDate || dp.date || new Date();
+        const next = new Date(base.getTime());
+        next.setHours(time.hours);
+        next.setMinutes(time.minutes);
+        next.setSeconds(0);
+        next.setMilliseconds(0);
+
+        dp.selectDate(next);
+    }
+
+    // 혼합: 시간 동기화/바인딩
+    function syncMixedRangeTime($wrap, meta) {
+        const inputs = getMixedRangeInputs($wrap);
+        if (!inputs) return;
+
+        const startDate = getPickerDate(inputs.$startDate);
+        const endDate = getPickerDate(inputs.$endDate);
+        if (!startDate || !endDate || !isSameDay(startDate, endDate)) return;
+
+        let startTime = getPickerTime(inputs.$startTime);
+        let endTime = getPickerTime(inputs.$endTime);
+        if (meta && meta.source && meta.time) {
+            if (meta.source.is(inputs.$startTime)) {
+                startTime = meta.time;
+            } else if (meta.source.is(inputs.$endTime)) {
+                endTime = meta.time;
+            }
+        }
+        if (!startTime || !endTime) return;
+
+        const startTotal = startTime.hours * 60 + startTime.minutes;
+        const endTotal = endTime.hours * 60 + endTime.minutes;
+        if (endTotal >= startTotal) return;
+
+        if ($wrap.data("mixedTimeSyncing")) return;
+        $wrap.data("mixedTimeSyncing", true);
+        setTimeValue(inputs.$endTime, startTime);
+        $wrap.data("mixedTimeSyncing", false);
+    }
+
+    function initMixedRangeTimeSync($wrap) {
+        if (!$wrap || !$wrap.length) return;
+        if ($wrap.data("mixedTimeBound")) return;
+
+        const inputs = getMixedRangeInputs($wrap);
+        if (!inputs) return;
+
+        const sync = (event, hours, minutes) => {
+            const $source = event && event.target ? $(event.target) : null;
+            const parsedHours = Number(hours);
+            const parsedMinutes = Number(minutes);
+            const time = Number.isFinite(parsedHours) && Number.isFinite(parsedMinutes) ? { hours: parsedHours, minutes: parsedMinutes } : null;
+
+            if ($source && time) {
+                setTimeValue($source, time);
+                syncMixedRangeTime($wrap, { source: $source, time });
+            } else {
+                syncMixedRangeTime($wrap);
+            }
+        };
+
+        inputs.$startDate.on("change.mixed-range", sync);
+        inputs.$endDate.on("change.mixed-range", sync);
+        inputs.$startTime.on("timeChange.mixed-range change.mixed-range input.mixed-range", sync);
+        inputs.$endTime.on("timeChange.mixed-range change.mixed-range input.mixed-range", sync);
+
+        $wrap.data("mixedTimeBound", true);
+        sync();
+    }
+});
+	</script>
+</body>
+
+</html>

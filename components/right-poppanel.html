@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>어드민 UI 정리-오른쪽 팝업 패널</title>
+	<link rel="stylesheet" href="../css/common.css">
+	<link rel="stylesheet" href="../css/spacing.css">
+</head>
+
+<body>
+	<div id="wrapper">
+
+		<!-- 레이어팝업 -->
+		<div class="layerPop right" style="display:flex">
+			<div class="popBg"></div>
+			<div class="layerPop-contents rightside">
+				<div class="title">
+					<h1>Popup 2st</h1>
+				</div>
+				<div class="tab-wrap">
+					<div class="tabs" role="tablist" aria-label="right sideba- tabs">
+						<button type="button" class="tab-btn is-active" role="tab" aria-selected="true"
+							data-tab-target="#tab-on">Tap_on</button>
+						<button type="button" class="tab-btn" role="tab" aria-selected="false"
+							data-tab-target="#tab-off">Tap_off</button>
+					</div>
+
+					<div class="tab-panels">
+						<div id="tab-on" class="tab-panel is-active" role="tabpanel">
+							<div class="panel-contentswrap">
+								<div class="panel-contents">
+									<div class="panel-title">
+										<h2>제목 <span class="text-error">*</span></h2>
+									</div>
+									<ul class="ifg-area type1">
+										<ul class="dropbox-multigroup">
+											<li class="ifg-unit type1 col">
+												<p class="label">타이틀</p>
+												<div class="dropbox w-full has-value" data-component="dropbox"
+													data-initialized="true">
+													<p class="selected-text">가나다</p>
+													<ul class="dropbox-option">
+														<li class="selected">
+															<p class="option-text">가나다</p>
+														</li>
+														<li>
+															<p class="option-text">선택2 </p>
+														</li>
+														<li>
+															<p class="option-text">선택3</p>
+														</li>
+														<li>
+															<p class="option-text">선택4</p>
+														</li>
+														<li>
+															<p class="option-text">선택5</p>
+														</li>
+													</ul>
+												</div>
+											</li>
+											<li class="ifg-unit type1 col">
+												<p class="label">타이틀</p>
+												<div class="searchbox">
+													<input type="text" placeholder="가나다">
+													<button class="searchicobtn"></button>
+												</div>
+											</li>
+										</ul>
+										<li class="ifg-unit type1 col">
+											<p class="label">타이틀</p>
+											<input type="text" placeholder="가나다 " class="" value="가나다">
+										</li>
+										<ul class="dropbox-multigroup">
+											<li class="ifg-unit type1 col">
+												<p class="label">타이틀</p>
+												<div class="searchbox">
+													<input type="text" placeholder="가나다">
+													<button class="searchicobtn"></button>
+												</div>
+											</li>
+											<li class="ifg-unit type1 col">
+												<p class="label">타이틀</p>
+												<div class="input-btn flex gx-2">
+													<input type="text" placeholder="입력하세요">
+													<button type="button" class="btn confirmbtn">버튼</button>
+												</div>
+											</li>
+										</ul>
+									</ul>
+									<ul class="ifg-area type1">
+										<div class="panel-title">
+											<h2>제목</h2>
+										</div>
+										<li class="ifg-unit type1 col">
+											<p class="label">타이틀</p>
+											<input type="text" placeholder="가나다 " class="" value="가나다">
+										</li>
+										<li class="ifg-unit type1 col">
+											<p class="label">타이틀</p>
+											<div class="dropbox w-full has-value" data-component="dropbox"
+												data-initialized="true" data-dropbox-initialized="true">
+												<p class="selected-text">가나다</p>
+												<ul class="dropbox-option">
+													<li class="">
+														<p class="option-text">가나다</p>
+													</li>
+													<li>
+														<p class="option-text">선택2 </p>
+													</li>
+													<li>
+														<p class="option-text">선택3</p>
+													</li>
+													<li class="selected">
+														<p class="option-text">선택4</p>
+													</li>
+													<li>
+														<p class="option-text">선택5</p>
+													</li>
+												</ul>
+											</div>
+										</li>
+									</ul>
+									<div class="text-message w-full gy-1">
+										<textarea class="textcol" placeholder="입력하세요" maxlength="999"></textarea>
+										<p class="caption gray txt-right count">(0 / 999)</p>
+									</div>
+								</div>
+								<div class="buttons">
+									<button type="button" class="btn bluebg popBtn">버튼</button>
+								</div>
+							</div>
+
+						</div>
+						<div id="tab-off" class="tab-panel" role="tabpanel">
+							<p>Tap_off content</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- //레이어팝업 -->
+
+	</div>
+	<script src="../assets/jquery/jquery-3.1.1.min.js"></script>
+	<script src="../js/common.js"></script>
+	<script>
+		//탭
+		(function () {
+			const $tabButtons = $(".tab-btn");
+			const $tabPanels = $(".tab-panel");
+
+			$tabButtons.on("click", function () {
+				const $button = $(this);
+				const targetSelector = $button.attr("data-tab-target");
+
+				$tabButtons.removeClass("is-active").attr("aria-selected", "false");
+				$button.addClass("is-active").attr("aria-selected", "true");
+
+				$tabPanels.removeClass("is-active");
+				$(targetSelector).addClass("is-active");
+			});
+		})();
+	</script>
+</body>
+
+</html>

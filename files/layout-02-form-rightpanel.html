@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout 02 – 등록 / 수정 폼 + 우측 패널</title>
+  <style>
+    :root {
+      --color-primary-100:#339cd51a;--color-primary-300:#e6f3fa;--color-primary-500:#339cd5;
+      --color-secondary-20:#457ce105;--color-secondary-100:#457ce11a;--color-secondary-500:#457ce1;
+      --color-neutral-c50:#f9fafc;--color-neutral-c100:#e9ecf3;--color-neutral-c200:#edf0f6;
+      --color-neutral-c300:#e0e4ed;--color-neutral-50:#f7f7f7;--color-neutral-200:#edf0f6;
+      --color-neutral-300:#eeeeee;--color-neutral-400:#d7d7d7;--color-neutral-500:#bbbbbb;
+      --color-neutral-600:#929292;--color-neutral-700:#666666;--color-neutral-800:#333333;
+      --color-neutral-900:#111111;--color-white:#fff;--color-black:#000;
+      --color-red:#e24949;--color-blue:#005cb9;--color-green:#19973c;
+      --background-default:var(--color-neutral-c50);--background-disabled:var(--color-neutral-50);
+      --font-xsmall:12px;--font-small:14px;--font-primary:16px;--font-medium:18px;--font-large:24px;
+    }
+    *{margin:0;padding:0;border:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;}
+    html{font-size:16px;}body{line-height:1.5;}
+    table{border-collapse:collapse;table-layout:fixed;width:100%;}
+    p{color:var(--color-neutral-900);}a{text-decoration:none;}ul,li{list-style:none;}
+    label{display:inline-flex;align-items:center;column-gap:8px;cursor:pointer;}
+    *:focus-visible{outline:none;}
+
+    h1,.h1{font-size:var(--font-large);font-weight:600;line-height:32px;}
+    h2,.h2{font-size:var(--font-medium);font-weight:600;line-height:26px;}
+    h3,.h3{font-size:var(--font-primary);font-weight:500;}
+    .body1{font-size:var(--font-primary);font-weight:400;line-height:24px;}
+    .body2{font-size:var(--font-small);font-weight:400;line-height:22px;}
+    .caption{font-size:var(--font-xsmall);font-weight:400;line-height:18px;}
+
+    .flex{display:flex!important;}.flex-column{flex-direction:column!important;}.flex-wrap{flex-wrap:wrap;}
+    .align-center{align-items:center!important;}.align-end{align-items:flex-end!important;}
+    .justify-between{justify-content:space-between!important;}
+    .txt-right{text-align:right!important;}.col{flex:1 0 0;}
+    .w-full{width:100%!important;max-width:100%!important;}.h-full{height:100%!important;}
+
+    .text-gray-600{color:var(--color-neutral-600);}.text-gray-700{color:var(--color-neutral-700);}
+    .text-gray-800{color:var(--color-neutral-800);}.text-gray-900{color:var(--color-neutral-900);}
+    .text-error{color:var(--color-red);}.white{color:var(--color-white)!important;}
+    .blue{color:var(--color-blue)!important;}
+    .secondarybg-500{background-color:var(--color-secondary-500);}
+    .secondarybg-100{background-color:var(--color-secondary-100);}
+    .graybg2{background-color:var(--color-neutral-50);}
+    .transparent{background-color:transparent;}
+
+    .mt-1{margin-top:4px;}.mt-2{margin-top:8px;}.mt-3{margin-top:16px;}.mt-4{margin-top:24px;}
+    .mb-2{margin-bottom:8px;}.mb-3{margin-bottom:16px;}
+    .p-3{padding:16px;}.p-4{padding:24px;}
+    .gx-1{column-gap:4px;}.gx-2{column-gap:6px;}.gx-3{column-gap:8px;}.gx-4{column-gap:12px;}
+    .gy-1{row-gap:4px;}.gy-2{row-gap:6px;}.gy-3{row-gap:8px;}.gy-4{row-gap:12px;}
+    .br-1{border-radius:4px;}.br-2{border-radius:8px;}
+    .hfix-medium{height:36px;}.hfix-small{height:24px;}
+
+    .btn{cursor:pointer;padding:10px 20px;white-space:nowrap;flex:1;max-width:100%;transition:.3s;position:relative;}
+    .btn::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0);transition:.2s;border-radius:4px;}
+    .btn:hover::after{background:rgba(0,0,0,.08);}
+    .btn-px-small{padding:0 10px;}.btn-px-medium{padding:0 20px;}.btn-px-large{padding:0 30px;}
+    .btn.small{font-size:var(--font-small);border-radius:4px;}
+    .btn.body1{font-size:var(--font-primary);}
+    .btn:disabled,.btn.disabled{background-color:var(--color-neutral-500);color:var(--color-white);cursor:default;}
+    .btn.whitebg{color:var(--color-neutral-900);background-color:var(--color-white);border:1px solid var(--color-neutral-900);}
+    .btn.secondarybg-500{color:var(--color-white);}
+    .btn.bluebg{background-color:var(--color-blue);color:var(--color-white);}
+    .btn.transparent{background-color:transparent;}
+    .confirmbtn{color:#fff;background-color:var(--color-secondary-500);font-size:var(--font-small);font-weight:500;border-radius:6px;flex:0 0 auto;white-space:nowrap;cursor:pointer;}
+    .popBtn{border-radius:8px;font-size:var(--font-medium);font-weight:500;padding:10px 24px;width:100%;cursor:pointer;}
+    .buttons{display:flex;position:relative;}
+    .outline-info{border-color:var(--color-primary-500)!important;}
+    .outline-error{border-color:var(--color-red)!important;}
+
+    input{padding:6px 12px;border:1px solid var(--color-neutral-300);border-radius:4px;background-color:var(--color-white);color:var(--color-black);font-size:16px;flex:1 1 0;min-width:0;min-height:36px;width:100%;transition:border-color .3s;}
+    input::placeholder{color:var(--color-neutral-600);}
+    input:focus{border-color:var(--color-secondary-500);}
+    input:read-only{background-color:var(--background-disabled);color:var(--color-neutral-900);}
+    input:disabled{background-color:var(--background-disabled);color:var(--color-neutral-500);}
+    input[type="checkbox"]{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);}
+    input[type="radio"]{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);}
+    .chk-txt{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--color-neutral-900);cursor:pointer;}
+    .chk-txt.box::before{content:"";width:20px;height:20px;border:2px solid var(--color-neutral-400);border-radius:3px;display:inline-block;transition:all .2s;background:#fff;}
+    .chk-input:checked + .chk-txt.box::before{background-color:var(--color-secondary-500);border-color:var(--color-secondary-500);background-image:url("data:image/svg+xml,%3Csvg width='12' height='10' viewBox='0 0 12 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 5L4.5 8.5L11 1.5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;}
+    .rdo-txt{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--color-neutral-900);cursor:pointer;}
+    .rdo-txt::before{content:"";width:20px;height:20px;border:2px solid var(--color-neutral-400);border-radius:50%;display:inline-block;background:#fff;transition:all .2s;}
+    .rdo-input:checked + .rdo-txt::before{border-color:var(--color-secondary-500);box-shadow:inset 0 0 0 5px white,inset 0 0 0 10px var(--color-secondary-500);}
+    .textcol{border:1px solid var(--color-neutral-300);border-radius:6px;min-height:84px;padding:6px 12px;resize:vertical;width:100%;font-size:var(--font-primary);line-height:1.5;}
+    .caption.gray{color:var(--color-neutral-600);}
+    .text-message{display:flex;flex-direction:column;}
+
+    .filebox{display:flex;width:100%;border:1px solid var(--color-neutral-300);position:relative;background-color:var(--color-white);padding:6px 8px 6px 12px;height:36px;cursor:pointer;align-items:center;column-gap:8px;}
+    input[type="file"]{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);}
+    .upload-label{color:var(--color-secondary-500);font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;}
+
+    .dropbox{cursor:pointer;position:relative;flex:1 1 0;padding:6px 8px 6px 12px;border:1px solid var(--color-neutral-300);border-radius:4px;background-color:var(--color-white);min-width:150px;max-width:200px;height:36px;transition:border-color .3s;user-select:none;}
+    .dropbox::after{position:absolute;content:"";top:50%;right:12px;transform:translateY(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--color-neutral-600);transition:transform .3s;}
+    .dropbox.active::after{transform:translateY(-50%) rotate(180deg);}
+    .dropbox.w-full{min-width:auto;max-width:none;width:100%;}
+    .selected-text{color:var(--color-neutral-500);font-size:var(--font-primary);font-weight:300;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:20px;}
+    .dropbox.has-value .selected-text{color:var(--color-black);font-weight:400;}
+    .dropbox-option{background-color:var(--color-white);border:1px solid var(--color-neutral-900);border-radius:4px;position:absolute;top:110%;left:0;width:100%;z-index:20;display:none;}
+    .dropbox-option.active{display:block;}
+    .dropbox-option li{padding:6px 8px;cursor:pointer;}
+    .dropbox-option li:hover{background-color:var(--color-secondary-100);}
+    .option-text{font-size:var(--font-primary);color:var(--color-neutral-900);}
+    .dropbox-option li.selected .option-text{color:var(--color-secondary-500);}
+    .dropbox-xlarge{width:350px;max-width:100%;flex:0 0 auto;}
+    .dropbox-medium{width:200px;max-width:100%;flex:0 0 auto;}
+
+    .label{font-size:var(--font-small);font-weight:400;color:var(--color-neutral-700);min-width:80px;padding-top:5px;display:inline-flex;align-items:center;gap:2px;}
+    .ifg-area{display:flex;gap:24px;max-width:100%;}
+    .ifg-area.type1{flex-direction:column;}
+    .ifg-unit{display:flex;align-items:flex-start;}
+    .ifg-unit.type1{flex-direction:column;gap:9px;}
+    .dropbox-multigroup{display:flex;column-gap:24px;width:100%;position:relative;}
+    .input-btn{display:flex;}
+    .state-result{display:flex;flex-direction:column;flex:1 1 0;min-width:0;}
+    .state-caption{font-size:var(--font-xsmall);margin-top:2px;}
+
+    .searchbox{position:relative;display:flex;align-items:center;padding:6px 12px;border:1px solid var(--color-neutral-300);border-radius:4px;background-color:var(--color-white);font-size:16px;flex:1 1 0;min-height:36px;}
+    .searchbox input{border:transparent;background:transparent;padding:0;min-height:auto;}
+    .searchicobtn{background-repeat:no-repeat;background-position:center;background-size:16px;background-color:transparent;width:20px;height:20px;cursor:pointer;font-size:0;border:none;}
+
+    .table{table-layout:auto;border-bottom:1px solid var(--color-neutral-300);}
+    thead{border-top:1px solid var(--color-neutral-900);}
+    tbody{border-top:1px solid var(--color-neutral-400);}
+    th{font-size:var(--font-small);color:var(--color-neutral-600);font-weight:400;padding:9px 12px;vertical-align:middle;text-align:center;}
+    td{border-bottom:1px solid var(--color-neutral-300);padding:9px 12px;vertical-align:middle;text-align:center;color:var(--color-neutral-800);font-size:var(--font-primary);}
+    td.bg{background-color:var(--color-neutral-c50);font-size:var(--font-small);color:var(--color-neutral-700);text-align:left;}
+    tbody tr:hover{background-color:var(--color-secondary-100);}
+    .table .label{line-height:0;}
+
+    .sec-title{width:100%;min-height:68px;display:inline-flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--color-neutral-900);padding-bottom:8px;padding-top:38px;margin-bottom:8px;}
+    .sec-title.no-bottomline{border-bottom:none;}
+
+    .title-layout{display:flex;align-items:center;justify-content:space-between;column-gap:10px;width:100%;}
+    .page-title{display:flex;align-items:center;column-gap:4px;}
+    .breadcrumbs{display:flex;}.breadcrumb{position:relative;display:flex;align-items:center;}
+    .breadcrumb::after{content:"›";margin:0 4px;color:var(--color-neutral-400);}
+    .breadcrumb:last-child::after{content:none;}
+    .breadcrumb a{color:var(--color-neutral-600);font-size:var(--font-xsmall);}
+
+    .header{background-color:var(--color-neutral-c50);display:block;width:100%;height:67px;border-bottom:1px solid var(--color-neutral-c300);}
+    .contents-area{display:flex;align-items:center;width:100%;height:100%;padding:17px 40px 17px 20px;}
+    .logo-area{display:flex;align-items:center;}
+    .logo-text{font-size:21px;font-weight:600;color:var(--color-neutral-900);padding-left:10px;}
+    .gnb{display:flex;align-items:center;gap:16px;}
+    .gnb-text{font-size:var(--font-small);color:var(--color-neutral-800);}
+    .line{width:1px;height:12px;border-left:1px solid var(--color-neutral-400);}
+    .login-timeset{background-color:var(--color-neutral-c200);padding:10px;display:flex;align-items:center;gap:6px;height:24px;border-radius:100px;font-size:12px;}
+    .state2{color:#0c8ce9;}.menubtn,.logoutbtn{background:transparent;cursor:pointer;font-size:18px;padding:4px;}
+
+    .sidebar{width:fit-content;height:100vh;}
+    .sidebar .contents-area{display:flex;padding:0;align-items:flex-start;width:fit-content;height:100%;}
+    .icon-sidebar{height:100%;background-color:var(--color-neutral-c50);padding-right:40px;margin-top:-16px;}
+    .sidebar-top-shape{display:block;}
+    .sidebar-icomenus{display:flex;flex-direction:column;align-items:center;row-gap:8px;padding:30px 0;border-radius:0 24px 0 0;width:56px;height:100%;background-color:var(--color-blue);}
+    .sidebar-icomenu{display:block;width:36px;height:36px;cursor:pointer;border-radius:6px;background-color:transparent;}
+    .sidebar-icomenu.on,.sidebar-icomenu:hover{background-color:rgba(17,17,17,.3);}
+    .text-sidebar{background-color:var(--color-neutral-c50);height:100%;width:224px;overflow:hidden;}
+    .menu-groups{height:100%;overflow-y:auto;padding:30px 0 41px;}
+    .menu-group{display:none;}.menu-group.on{display:block;padding:0 10px;}
+    .menu-item{margin-bottom:10px;}
+    .menu-link{width:100%;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;background-color:transparent;cursor:pointer;text-align:left;border:none;}
+    .menu-link.is-active,.menu-link:hover{background-color:var(--color-primary-100);border-radius:4px;}
+    .menu-text{font-size:var(--font-primary);font-weight:500;color:var(--color-neutral-800);line-height:24px;padding-left:8px;}
+    .menu-link.sub .menu-text,.menu-link.direct .menu-text{font-weight:400;color:var(--color-neutral-700);}
+    .sidebar-toggle{width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+    .sidebar-toggle::after{content:"▸";font-size:10px;color:var(--color-neutral-500);transition:transform .2s;}
+    .menu-item.open>.menu-link .sidebar-toggle::after{transform:rotate(90deg);}
+    .menu-children{display:none;margin-top:10px;padding-left:10px;}
+    .menu-item.open>.menu-children{display:block;}
+    .menu-link.direct .sidebar-toggle{display:none;}
+
+    .container{background-color:var(--color-white);}
+    .container>.contents-area{padding:0;background-color:var(--color-neutral-c50);align-items:stretch;min-height:calc(100vh - 67px);}
+    .container .sidebar{height:auto;min-height:100%;}
+    .maincontents{border-radius:32px 0 0 0;background-color:var(--color-white);width:100%;flex-grow:1;}
+    .maincontents>.contents-area{padding:38px 40px 40px 40px;flex-direction:column;align-items:flex-start;}
+
+    /* Tab */
+    .tab-wrap{margin-top:16px;display:flex;flex-direction:column;flex:1;min-height:0;}
+    .tab-panels{display:flex;flex-direction:column;flex:1;min-height:0;}
+    .tabs{display:flex;column-gap:34px;border-bottom:1px solid transparent;padding:16px 0;}
+    .tab-btn{position:relative;padding:10px 0;font-size:var(--font-medium);font-weight:500;line-height:18px;color:var(--color-neutral-500);background:none;border:0;cursor:pointer;}
+    .tab-btn.is-active{color:var(--color-neutral-900);}
+    .tab-btn.is-active::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background-color:var(--color-neutral-900);}
+    .tab-panel{display:none;height:100%;flex:1;min-height:0;flex-direction:column;}
+    .tab-panel.is-active{display:flex;}
+    .panel-title{padding:16px 0 8px;border-bottom:1px solid var(--color-neutral-900);}
+    .panel-contentswrap{display:flex;flex-direction:column;flex:1;min-height:0;}
+    .panel-contents{display:flex;flex-direction:column;gap:24px;flex:1;min-height:0;overflow-y:auto;}
+    .panel-contentswrap>.buttons{margin-top:24px;justify-content:center;}
+
+    /* LayerPop */
+    .layerPop{display:none;flex-direction:column;position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;}
+    .layerPop.show{display:flex;}
+    .popBg{position:fixed;top:0;left:0;bottom:0;right:0;width:100%;height:100%;background-color:rgba(0,0,0,.35);z-index:0;}
+    .layerPop-contents.rightside{padding:67px 30px;width:580px;margin-left:auto;}
+    .layerPop-contents{display:flex;flex-direction:column;position:relative;background-color:var(--color-white);width:100%;height:100%;z-index:1;}
+
+    /* Form table layout */
+    .form-table{width:100%;border-collapse:collapse;}
+    .form-table th,.form-table td{border:1px solid var(--color-neutral-300);padding:12px 16px;vertical-align:middle;}
+    .form-table th{background-color:var(--color-neutral-c50);font-size:var(--font-small);color:var(--color-neutral-700);font-weight:500;text-align:left;width:140px;}
+    .form-table td{background-color:var(--color-white);font-size:var(--font-primary);}
+    .form-table tbody tr:hover{background-color:transparent;}
+
+    /* Switch */
+    input[type="checkbox"][role="switch"]{width:60px;height:26px;min-height:auto;background:var(--color-neutral-300);border-radius:999px;border:1px solid var(--color-neutral-300);position:relative;cursor:pointer;appearance:none;margin:0;}
+    input[type="checkbox"][role="switch"]::before{content:"";position:absolute;top:50%;width:20px;height:20px;left:3px;transform:translateY(-50%);background:var(--color-white);border-radius:50%;transition:left 250ms linear;}
+    input[type="checkbox"][role="switch"]::after{content:"OFF";position:absolute;top:50%;right:8px;transform:translateY(-50%);color:var(--color-neutral-600);font-weight:500;font-size:var(--font-xsmall);}
+    input[type="checkbox"][role="switch"]:checked{background:var(--color-secondary-500);border-color:var(--color-secondary-500);}
+    input[type="checkbox"][role="switch"]:checked::before{left:calc(100% - 23px);}
+    input[type="checkbox"][role="switch"]:checked::after{content:"ON";left:8px;right:auto;color:var(--color-white);}
+  </style>
+</head>
+<body>
+<div id="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="contents-area justify-between">
+      <div class="logo-area">
+        <div style="width:34px;height:34px;border-radius:8px;background-color:var(--color-blue);display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1" fill="white"/><rect x="11" y="2" width="7" height="7" rx="1" fill="white" opacity=".6"/><rect x="2" y="11" width="7" height="7" rx="1" fill="white" opacity=".6"/><rect x="11" y="11" width="7" height="7" rx="1" fill="white"/></svg>
+        </div>
+        <a href="#" class="logo-text"><span class="blue">COMPLY</span>SIGHT<span class="blue h2">Manager</span></a>
+      </div>
+      <ul class="gnb">
+        <li class="gnb-text">고객행복센터</li>
+        <div class="line"></div>
+        <li class="gnb-text">업무담당자 : <strong>홍길동</strong></li>
+        <li class="login-timeset">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#666" stroke-width="1.2"/><path d="M6 3v3l2 1.5" stroke="#666" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span class="text-gray-700">29:45</span>
+          <span class="state2">로그인연장</span>
+        </li>
+        <li><button class="btn transparent menubtn">☰</button></li>
+        <li><button class="btn transparent logoutbtn">⎋</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CONTAINER -->
+  <div class="container">
+    <div class="contents-area">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="contents-area">
+          <div class="icon-sidebar">
+            <svg class="sidebar-top-shape" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M0 0V16H16C7.2 16 0 8.8 0 0Z" fill="#005CB9"/></svg>
+            <ul class="sidebar-icomenus">
+              <li><button class="sidebar-icomenu on" style="display:flex;align-items:center;justify-content:center;">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect y="2" width="18" height="2" rx="1" fill="white"/><rect y="8" width="18" height="2" rx="1" fill="white"/><rect y="14" width="12" height="2" rx="1" fill="white"/></svg>
+              </button></li>
+            </ul>
+          </div>
+          <div class="text-sidebar" style="width:224px;opacity:1;">
+            <div class="menu-groups">
+              <ul class="menu-group on">
+                <li class="menu-item open">
+                  <button class="menu-link" onclick="this.closest('.menu-item').classList.toggle('open')">
+                    <span class="menu-text">사용자 관리</span>
+                    <span class="sidebar-toggle"></span>
+                  </button>
+                  <ul class="menu-children">
+                    <li class="menu-item"><a href="#" class="menu-link direct is-active"><span class="menu-text">사용자 등록 / 수정</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link direct"><span class="menu-text">사용자 목록</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link direct"><span class="menu-text">권한 그룹</span></a></li>
+                  </ul>
+                </li>
+                <li class="menu-item">
+                  <button class="menu-link" onclick="this.closest('.menu-item').classList.toggle('open')">
+                    <span class="menu-text">시스템 설정</span>
+                    <span class="sidebar-toggle"></span>
+                  </button>
+                  <ul class="menu-children">
+                    <li class="menu-item"><a href="#" class="menu-link direct"><span class="menu-text">기본 설정</span></a></li>
+                    <li class="menu-item"><a href="#" class="menu-link direct"><span class="menu-text">알림 설정</span></a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <section class="maincontents">
+        <div class="contents-area">
+
+          <!-- Breadcrumb -->
+          <div class="title-layout">
+            <h1 class="page-title h1">사용자 등록 / 수정</h1>
+            <ul class="breadcrumbs">
+              <li class="breadcrumb"><a href="#">홈</a></li>
+              <li class="breadcrumb"><a href="#">사용자 관리</a></li>
+              <li class="breadcrumb"><a href="#">사용자 등록 / 수정</a></li>
+            </ul>
+          </div>
+
+          <!-- Section 1: 기본 정보 -->
+          <div class="sec-title" style="padding-top:24px;">
+            <div class="flex align-end gx-2">
+              <p class="h2 text-gray-900">기본 정보</p>
+            </div>
+            <div class="buttons gx-1">
+              <button class="btn hfix-medium br-1 body1 btn-px-medium whitebg" onclick="showPanel()">이력 조회</button>
+            </div>
+          </div>
+
+          <table class="form-table mb-3">
+            <tbody>
+              <tr>
+                <th>사용자 ID <span class="text-error">*</span></th>
+                <td>
+                  <div class="flex gx-3 align-center">
+                    <div class="state-result" style="max-width:280px;">
+                      <input type="text" placeholder="영문+숫자 6~12자리" value="">
+                    </div>
+                    <button class="btn confirmbtn btn-px-medium" style="height:36px;">중복확인</button>
+                  </div>
+                </td>
+                <th>사용자명 <span class="text-error">*</span></th>
+                <td><input type="text" placeholder="실명 입력" value="홍길동"></td>
+              </tr>
+              <tr>
+                <th>부서 <span class="text-error">*</span></th>
+                <td>
+                  <div class="dropbox w-full has-value" id="ddept" onclick="toggleDropbox(this)">
+                    <p class="selected-text">고객행복센터</p>
+                    <ul class="dropbox-option">
+                      <li class="selected" onclick="selectOpt(this,'ddept')"><p class="option-text">고객행복센터</p></li>
+                      <li onclick="selectOpt(this,'ddept')"><p class="option-text">영업지원팀</p></li>
+                      <li onclick="selectOpt(this,'ddept')"><p class="option-text">기술지원팀</p></li>
+                    </ul>
+                  </div>
+                </td>
+                <th>직급</th>
+                <td>
+                  <div class="dropbox w-full" id="drank" onclick="toggleDropbox(this)">
+                    <p class="selected-text">선택</p>
+                    <ul class="dropbox-option">
+                      <li onclick="selectOpt(this,'drank')"><p class="option-text">사원</p></li>
+                      <li onclick="selectOpt(this,'drank')"><p class="option-text">대리</p></li>
+                      <li onclick="selectOpt(this,'drank')"><p class="option-text">과장</p></li>
+                      <li onclick="selectOpt(this,'drank')"><p class="option-text">팀장</p></li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>이메일 <span class="text-error">*</span></th>
+                <td colspan="3">
+                  <div class="state-result" style="max-width:360px;">
+                    <input type="text" value="hong@complysight.co.kr" class="outline-error">
+                    <span class="caption text-error state-caption mt-1">이미 등록된 이메일입니다.</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>전화번호</th>
+                <td><input type="text" placeholder="010-0000-0000" value="010-1234-5678"></td>
+                <th>사용 여부</th>
+                <td><label><input type="checkbox" role="switch" checked></label></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Section 2: 권한 정보 -->
+          <div class="sec-title" style="padding-top:16px;">
+            <p class="h2 text-gray-900">권한 / 접근 설정</p>
+          </div>
+
+          <table class="form-table mb-3">
+            <tbody>
+              <tr>
+                <th>역할 그룹 <span class="text-error">*</span></th>
+                <td>
+                  <div class="flex gx-3 align-center">
+                    <div class="dropbox has-value" id="drole" style="max-width:220px;" onclick="toggleDropbox(this)">
+                      <p class="selected-text">상담원</p>
+                      <ul class="dropbox-option">
+                        <li class="selected" onclick="selectOpt(this,'drole')"><p class="option-text">상담원</p></li>
+                        <li onclick="selectOpt(this,'drole')"><p class="option-text">팀장</p></li>
+                        <li onclick="selectOpt(this,'drole')"><p class="option-text">관리자</p></li>
+                        <li onclick="selectOpt(this,'drole')"><p class="option-text">슈퍼관리자</p></li>
+                      </ul>
+                    </div>
+                  </div>
+                </td>
+                <th>접속 가능 시간</th>
+                <td>
+                  <div class="flex gx-3 align-center">
+                    <input type="text" value="08:00" style="max-width:90px;">
+                    <span class="text-gray-500">~</span>
+                    <input type="text" value="22:00" style="max-width:90px;">
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>접근 가능 IP</th>
+                <td colspan="3">
+                  <div class="flex gx-3 align-center" style="max-width:500px;">
+                    <input type="text" placeholder="0.0.0.0/0 (전체 허용)" value="192.168.1.0/24">
+                    <button class="btn confirmbtn btn-px-medium" style="height:36px;">추가</button>
+                  </div>
+                  <div class="flex gx-2 mt-2" style="flex-wrap:wrap;gap:8px;margin-top:8px;">
+                    <span style="background:var(--color-secondary-100);color:var(--color-secondary-500);padding:2px 10px;border-radius:100px;font-size:12px;">192.168.1.0/24 ✕</span>
+                    <span style="background:var(--color-secondary-100);color:var(--color-secondary-500);padding:2px 10px;border-radius:100px;font-size:12px;">10.0.0.0/8 ✕</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>메모</th>
+                <td colspan="3">
+                  <div class="text-message w-full gy-1">
+                    <textarea class="textcol" placeholder="관리자 메모 (내부용)" maxlength="500" style="min-height:60px;"></textarea>
+                    <p class="caption gray txt-right count">(0 / 500)</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Section 3: 첨부파일 -->
+          <div class="sec-title" style="padding-top:16px;">
+            <p class="h2 text-gray-900">첨부 파일</p>
+          </div>
+
+          <table class="form-table mb-3">
+            <tbody>
+              <tr>
+                <th>서약서</th>
+                <td>
+                  <div class="flex gx-3 align-center">
+                    <div class="filebox br-1" style="flex:1;max-width:400px;">
+                      <label class="upload-label" for="file1">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 8V2M6 2L3 5M6 2L9 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                        파일 선택
+                      </label>
+                      <input type="file" id="file1">
+                      <span class="body2 text-gray-600" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">파일을 선택해주세요 (PDF, JPG, PNG)</span>
+                    </div>
+                  </div>
+                </td>
+                <th>재직증명서</th>
+                <td>
+                  <div class="filebox br-1" style="max-width:300px;">
+                    <label class="upload-label" for="file2">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 8V2M6 2L3 5M6 2L9 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                      파일 선택
+                    </label>
+                    <input type="file" id="file2">
+                    <span class="body2 text-gray-600">재직증명서_2025.pdf</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Bottom Buttons -->
+          <div class="buttons gx-2" style="justify-content:center;margin-top:32px;margin-bottom:40px;">
+            <button class="btn hfix-medium br-1 body1 btn-px-large whitebg" style="max-width:160px;">목록으로</button>
+            <button class="btn hfix-medium br-1 body1 btn-px-large whitebg" style="max-width:160px;">초기화</button>
+            <button class="btn hfix-medium br-1 body1 btn-px-large secondarybg-500 white" style="max-width:160px;">저장</button>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL (이력 조회) -->
+  <div class="layerPop right" id="rightPanel">
+    <div class="popBg" onclick="hidePanel()"></div>
+    <div class="layerPop-contents rightside">
+      <div class="title flex justify-between align-center" style="flex-shrink:0;">
+        <h1 class="h2 text-gray-900">변경 이력</h1>
+        <button class="btn transparent" onclick="hidePanel()" style="font-size:20px;line-height:1;padding:4px;">✕</button>
+      </div>
+
+      <div class="tab-wrap">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn is-active" role="tab" data-tab="hist-1" onclick="switchTab(this,'hist-1')">이력 목록</button>
+          <button class="tab-btn" role="tab" data-tab="hist-2" onclick="switchTab(this,'hist-2')">상세 내역</button>
+        </div>
+        <div class="tab-panels">
+
+          <div id="hist-1" class="tab-panel is-active" role="tabpanel">
+            <div class="panel-contentswrap">
+              <div class="panel-contents">
+                <div class="panel-title">
+                  <h2 class="h3 text-gray-900">최근 변경 이력 <span class="caption text-gray-600">총 12건</span></h2>
+                </div>
+                <ul class="ifg-area type1" style="gap:0;">
+                  <!-- history list -->
+                  <li style="border-bottom:1px solid var(--color-neutral-300);padding:12px 0;">
+                    <div class="flex justify-between align-center">
+                      <span class="body2 text-gray-800">권한 변경 : 상담원 → 팀장</span>
+                      <span class="caption text-gray-500">2025-03-05</span>
+                    </div>
+                    <p class="caption text-gray-600 mt-1">처리자 : 관리자 (admin01)</p>
+                  </li>
+                  <li style="border-bottom:1px solid var(--color-neutral-300);padding:12px 0;">
+                    <div class="flex justify-between align-center">
+                      <span class="body2 text-gray-800">이메일 수정</span>
+                      <span class="caption text-gray-500">2025-02-18</span>
+                    </div>
+                    <p class="caption text-gray-600 mt-1">처리자 : 본인</p>
+                  </li>
+                  <li style="border-bottom:1px solid var(--color-neutral-300);padding:12px 0;">
+                    <div class="flex justify-between align-center">
+                      <span class="body2 text-gray-800">비밀번호 초기화</span>
+                      <span class="caption text-gray-500">2025-01-30</span>
+                    </div>
+                    <p class="caption text-gray-600 mt-1">처리자 : 관리자 (admin02)</p>
+                  </li>
+                  <li style="border-bottom:1px solid var(--color-neutral-300);padding:12px 0;">
+                    <div class="flex justify-between align-center">
+                      <span class="body2 text-gray-800">계정 생성</span>
+                      <span class="caption text-gray-500">2025-01-10</span>
+                    </div>
+                    <p class="caption text-gray-600 mt-1">처리자 : 관리자 (admin01)</p>
+                  </li>
+                </ul>
+              </div>
+              <div class="buttons mt-4">
+                <button class="btn bluebg popBtn" onclick="hidePanel()">확인</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="hist-2" class="tab-panel" role="tabpanel">
+            <div class="panel-contentswrap">
+              <div class="panel-contents">
+                <div class="panel-title"><h2 class="h3 text-gray-900">상세 내역</h2></div>
+                <ul class="ifg-area type1">
+                  <li class="ifg-unit type1 col">
+                    <p class="label">변경 일시</p>
+                    <input type="text" value="2025-03-05 14:32" readonly>
+                  </li>
+                  <li class="ifg-unit type1 col">
+                    <p class="label">변경 항목</p>
+                    <input type="text" value="역할 그룹" readonly>
+                  </li>
+                  <li class="ifg-unit type1 col">
+                    <p class="label">변경 전</p>
+                    <input type="text" value="상담원" readonly>
+                  </li>
+                  <li class="ifg-unit type1 col">
+                    <p class="label">변경 후</p>
+                    <input type="text" value="팀장" readonly>
+                  </li>
+                  <li class="ifg-unit type1 col">
+                    <p class="label">처리자</p>
+                    <input type="text" value="admin01 (홍관리)" readonly>
+                  </li>
+                </ul>
+              </div>
+              <div class="buttons mt-4">
+                <button class="btn bluebg popBtn" onclick="hidePanel()">닫기</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+  function showPanel(){ document.getElementById('rightPanel').classList.add('show'); }
+  function hidePanel(){ document.getElementById('rightPanel').classList.remove('show'); }
+  function switchTab(btn, id) {
+    btn.closest('.tabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    btn.closest('.tab-wrap').querySelectorAll('.tab-panel').forEach(p => { p.style.display='none'; p.classList.remove('is-active'); });
+    const tp = document.getElementById(id);
+    tp.style.display='flex'; tp.classList.add('is-active');
+  }
+  function toggleDropbox(el) {
+    const opt = el.querySelector('.dropbox-option');
+    el.classList.toggle('active');
+    if(opt) opt.classList.toggle('active');
+  }
+  function selectOpt(li, id) {
+    const el = document.getElementById(id);
+    const txt = el.querySelector('.selected-text');
+    txt.textContent = li.querySelector('.option-text').textContent;
+    el.classList.remove('active'); el.classList.add('has-value');
+    el.querySelector('.dropbox-option').classList.remove('active');
+  }
+  document.addEventListener('click', e => {
+    document.querySelectorAll('.dropbox.active').forEach(db => {
+      if(!db.contains(e.target)){ db.classList.remove('active'); const o=db.querySelector('.dropbox-option'); if(o) o.classList.remove('active'); }
+    });
+  });
+</script>
+</body>
+</html>
